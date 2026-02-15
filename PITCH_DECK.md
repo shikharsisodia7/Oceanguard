@@ -1,178 +1,363 @@
-# OceanGuard - Pitch Deck for Track Judges
+# OceanGuard - Pitch Deck Source Document
 
-Use this when judges come to your table. Each section maps to a specific track prize. Lead with the relevant section depending on which judge is in front of you.
+**PURPOSE:** Feed this entire document to an AI slide deck generator (Gamma, Beautiful.ai, Canva AI, etc.) to create a visual pitch deck. Each section below is one track's pitch. Include the referenced screenshots as slide images.
 
----
-
-## ELEVATOR PITCH (Use for every judge, 15 seconds)
-
-OceanGuard is a self-planning AI system for ocean cleanup. It takes real-time pollution data, identifies where debris is concentrated, predicts where it's heading, and then handles the entire cleanup process autonomously -- calling site contacts, generating job listings, onboarding volunteers, collecting donations, and tracking environmental impact. Start to finish, no human has to organize a thing.
-
----
-
-## BEST DESIGN HACK
-
-**What to highlight:** Aesthetic, usability, simplicity, user experience.
-
-**Talking points:**
-
-- The entire platform uses a consistent dark/light theme with a polished, professional design -- not a hackathon prototype, a production-ready product.
-- The interactive 3D globe lets you spin, zoom, click cities, and toggle between five visual data layers (kelp forests, trash zones, ocean currents, topography, ecosystem markers) -- all with smooth animations and intuitive controls.
-- The Food Chain page is a fully interactive 2D underwater scene with canvas-animated organisms, depth zones, bubbles, and kelp forests. Click any organism to explore the food web.
-- Every page follows the same design language -- cards, badges, spacing, color hierarchy. Nothing feels stitched together.
-- Climate scenario toggles let you visually compare optimistic, current, and pessimistic outcomes side by side.
-- The cleanup dashboard shows urgency rankings, weather forecasts, donation progress bars, live call transcripts, and AI-generated jobs -- all in one view without feeling cluttered.
-
-**Show them:** Landing page, 3D globe (toggle layers on/off), Food Chain page (click organisms, toggle climate scenarios), Cleanup Dashboard (expand an operation).
+**INSTRUCTIONS FOR THE AI SLIDE GENERATOR:**
+- Create a separate slide deck (or section) for EACH track below.
+- Use a dark ocean-themed color palette (deep navy #0a1628, teal accents #06b6d4, white text).
+- Each track section should be 3-5 slides: Title, Problem, Our Solution, Live Feature Screenshots, Why We Should Win.
+- Use the screenshots referenced in each section as slide images. The screenshot descriptions tell you what's being shown.
+- Keep text minimal on slides -- bullet points, not paragraphs. The talking points are for the presenter, not the slides.
 
 ---
 
-## BEST HACK FOR SUSTAINABILITY IN EDUCATION
+# GLOBAL ELEVATOR PITCH (Slide 1 of every deck)
 
-**What to highlight:** Promoting sustainability in classroom settings, K-12 or college.
+**Slide Title:** OceanGuard -- AI That Plans Ocean Cleanups
 
-**Talking points:**
+**Slide Text:**
+- Self-planning AI system for ocean cleanup
+- Takes real-time pollution data and handles everything autonomously
+- Scouting locations, calling contacts, posting jobs, onboarding volunteers, collecting donations, tracking impact
+- End to end. No human organizes a thing.
 
-- The School Scoreboard is a competition system built specifically for K-12 and college students.
-- Schools adopt cities being monitored by OceanGuard and earn points for real-world sustainability actions:
-  - Classroom Missions (50 pts) -- in-class lessons about ocean conservation
-  - Cleanup Events (200 pts + 2 pts per kg removed) -- real beach/waterway cleanups
-  - Donations Raised ($1 = 1 pt) -- fundraising for cleanup operations
-  - Awareness Activities (75 pts) -- community outreach and education campaigns
-- Schools are ranked on a live leaderboard filterable by time period, school type (K-12 vs. college), and city.
-- Each school has a profile page showing points breakdown by category, action history, and earned badges (first action, 500 points, 1000 points, $100 raised, 100kg removed).
-- There's an admin review system where school actions are verified before points are awarded -- preventing gaming the system.
-- The competitive format makes sustainability measurable and motivating for students instead of abstract.
-
-**Show them:** Scoreboard leaderboard (filter by school type), click into a school profile, show the points breakdown chart, show the admin review page at /scoreboard/admin.
+**Slide Image:** Screenshot of the OceanGuard landing page hero section
 
 ---
 
-## BEST HACK FOR CLIMATE ACTION
+# TRACK 1: BEST DESIGN HACK
 
-**What to highlight:** Reducing climate impact, providing a solution to mitigate climate problems.
+**Prize:** Best aesthetic appeal, usability, simplicity, and overall UX.
 
-**Talking points:**
+### Slide 1 -- Title
+**OceanGuard -- Best Design Hack**
+A production-ready ocean intelligence platform with consistent design language across every page.
 
-- OceanGuard directly addresses ocean pollution -- one of the biggest accelerators of climate change. Marine debris disrupts carbon-absorbing ecosystems like kelp forests and phytoplankton, which capture as much CO2 as all terrestrial plants combined.
-- The platform doesn't just monitor -- it acts. It self-plans cleanup operations, ranks them by urgency, and handles the entire coordination process autonomously.
-- The prediction engine forecasts debris drift over 6-48 hours so crews intercept pollution before it spreads further.
-- The Food Chain page educates users on trophic cascades -- how losing 71% of sharks leads to phytoplankton collapse, threatening 50-80% of Earth's oxygen production.
-- Climate scenario toggles show the difference between strong action (RCP 2.6), current trajectory, and worst case (RCP 8.5) on marine ecosystems.
-- Carbon credit tracking measures the conservation impact of every cleanup operation.
-- Solana-powered donations fund cleanup supplies directly, removing friction from climate action.
+### Slide 2 -- Design Philosophy
+- Unified dark/light theme system across all pages
+- Consistent card layouts, spacing, color hierarchy, and typography
+- No page feels stitched together -- every component shares the same design language
+- Professional, polished UI -- not a hackathon prototype
 
-**Show them:** Food Chain page (climate scenarios), 3D globe (kelp vs. trash zones), Cleanup Dashboard (urgency rankings), Carbon Credits page.
+### Slide 3 -- Interactive 3D Globe
+- Spin, zoom, click any of 20 monitored cities worldwide
+- Five toggleable data layers: kelp forests (green), trash zones (red), ocean currents (cyan), topography, ecosystem markers
+- Smooth layer animations with slide-in control panel
+- Prediction arcs showing debris drift over 6-48 hours
 
----
+**Screenshot:** 3D globe zoomed into a city with multiple layers toggled on, layer control panel visible on the right
 
-## META: ON-DEVICE AI WITH EXECUTORCH
+### Slide 4 -- Interactive Food Chain
+- Fully animated 2D underwater scene with canvas rendering
+- Clickable organisms across all trophic levels
+- Climate scenario toggles (RCP 2.6 / Current / RCP 8.5) that visually shift the entire page
+- Depth zones, bubbles, kelp forests, moving silhouettes
 
-**What to highlight:** Deploying PyTorch models on-device with ExecuTorch.
+**Screenshot:** Food Chain page with an organism selected and the info panel open, climate scenario toggle visible
 
-**Talking points:**
+### Slide 5 -- Cleanup Dashboard
+- Urgency rankings, weather forecasts, donation progress bars, live call transcripts, AI-generated job listings -- all in one view
+- Expandable operations with contextual detail
+- Zero clutter despite high information density
 
-- The Edge AI page showcases four ExecuTorch models designed for deployment on edge hardware -- no cloud dependency, no internet required.
-- Models include coral health classification, debris detection, water quality analysis, and species identification.
-- The live inference simulator demonstrates sub-5ms inference times on constrained hardware.
-- This is the proof of concept for how OceanGuard will collect field data in the future -- deploying scanning models directly onto hardware at cleanup sites for real-time environmental assessment.
-- ExecuTorch enables running optimized PyTorch models on mobile and embedded devices, which is critical for ocean environments where connectivity is unreliable.
-
-**Show them:** Edge AI tab, run the inference simulator, show the four model cards with their specs and latency numbers.
-
----
-
-## BEST USE OF GEMINI API
-
-**What to highlight:** Building AI-powered features with Google Gemini.
-
-**Talking points:**
-
-- The AI Reports page uses Gemini 2.0 Flash to generate comprehensive environmental analysis reports with real-time streaming.
-- Users select a date range and report type, and Gemini analyzes real data from our database -- kelp health ratings, trash levels, city scores, track movements -- and produces a full written report with specific recommendations.
-- The reports aren't canned templates. Gemini receives live data context from all 20 monitored cities, including current kelp density, trash concentrations, and historical trends, then generates unique analysis each time.
-- Streaming means the report writes itself in front of you in real time -- the text appears word by word as Gemini generates it.
-- This turns raw environmental data into actionable intelligence that cleanup coordinators can actually use.
-
-**Show them:** AI Reports page, generate a report with a date range, watch the streaming output fill in live.
+**Screenshot:** Cleanup Dashboard with an operation expanded showing job listings and call button
 
 ---
 
-## BEST USE OF ELEVENLABS
+# TRACK 2: BEST HACK FOR SUSTAINABILITY IN EDUCATION
 
-**What to highlight:** Natural, human-sounding audio for immersive experiences.
+**Prize:** Promoting sustainability in classroom settings, K-12 or college.
 
-**Talking points:**
+### Slide 1 -- Title
+**OceanGuard -- Sustainability in Education**
+A competition system that makes ocean conservation measurable, motivating, and trackable for students.
 
-- ElevenLabs powers the voice in our AI robocalling system. When OceanGuard calls site contacts to screen cleanup locations, the voice on the other end is generated by ElevenLabs -- natural, conversational, not robotic.
-- The AI agent uses ElevenLabs TTS to speak dynamically generated responses. Every call is different because the AI is responding to what the person actually says -- asking follow-up questions about access, permits, timing, conditions, and safety.
-- We also have a fallback system -- if ElevenLabs audio isn't available, the call seamlessly switches to Twilio's built-in voice (Polly.Amy, British accent) to match the tone.
-- The dashboard narration feature also uses voice synthesis to read out the ocean health status aloud.
-- ElevenLabs makes the difference between a system that feels automated and one that feels like you're talking to a real person.
+### Slide 2 -- The Problem
+- Students hear about sustainability but have no way to measure their impact
+- Schools lack structured programs connecting classroom learning to real-world action
+- There's no competitive incentive to keep students engaged long-term
 
-**Show them:** Cleanup Dashboard, expand an operation, hit the call button, watch the live transcript as the AI speaks with ElevenLabs voice. If possible, put it on speaker so judges can hear the voice quality.
+### Slide 3 -- School Scoreboard
+- Schools adopt real cities monitored by OceanGuard
+- Earn points for verified real-world actions:
+  - Classroom Missions: 50 pts (in-class ocean conservation lessons)
+  - Cleanup Events: 200 pts + 2 pts per kg removed
+  - Donations Raised: $1 = 1 pt
+  - Awareness Activities: 75 pts (community outreach)
+- Live leaderboard filterable by time period, school type (K-12 vs. college), and city
 
----
+**Screenshot:** School Scoreboard leaderboard showing ranked schools with points, actions, and badges
 
-## BEST USE OF SOLANA
+### Slide 4 -- School Profiles & Badges
+- Each school has a profile with points breakdown by category (bar chart)
+- Action history with timestamps and verification status
+- Earnable badges: First Action, 500 Points, 1000 Points, $100 Raised, 100kg Removed
 
-**What to highlight:** Fast, efficient blockchain transactions.
+**Screenshot:** A school's profile page showing the points breakdown chart and badge collection
 
-**Talking points:**
+### Slide 5 -- Admin Review System
+- School-submitted actions require admin verification before points are awarded
+- Prevents gaming the system
+- Admin dashboard at /scoreboard/admin for reviewing pending actions
 
-- The cleanup donation system runs entirely on Solana devnet with real on-chain transactions.
-- Users can generate a Solana wallet directly in the browser, request a devnet airdrop for test SOL, and donate to specific cleanup operations.
-- Donations are categorized by purpose -- trash bags and supplies, safety equipment, drone maintenance, research funding -- so donors know exactly what they're funding.
-- Each donation creates a real Solana transaction with a verifiable signature that links to Solana Explorer.
-- Donations can be linked to specific cleanup operations, and the funding progress updates in real time with a GoFundMe-style progress bar.
-- We chose Solana for near-zero transaction costs and instant confirmation -- critical for a donation system where you don't want fees eating into contributions.
-
-**Show them:** Cleanup Dashboard, scroll to donation section, generate a wallet, request airdrop, make a donation, show the transaction signature on Solana Explorer.
-
----
-
-## BEST USE OF SNOWFLAKE API
-
-**What to highlight:** LLM-powered analysis using Snowflake's REST API.
-
-**Talking points:**
-
-- The Analytics page integrates Snowflake Cortex for AI-powered data analysis on our ocean monitoring dataset.
-- Users can run three types of analysis -- overview, predictions, and city comparison -- all powered by Snowflake's LLM capabilities through their REST API.
-- There's also a custom query mode where users can ask natural language questions about the data and Snowflake Cortex generates analytical responses.
-- The AI conversation response system also uses Snowflake Cortex as a fallback LLM -- if the primary model (OpenAI) is unavailable, the robocalling system seamlessly switches to Snowflake for generating conversational responses.
-- Snowflake handles the heavy analytical lifting -- trend detection, anomaly identification, and cross-city comparison -- that would take hours to do manually.
-
-**Show them:** Analytics page, run an AI analysis (overview or comparison), show the custom query feature, mention the Snowflake fallback in the calling system.
+**Screenshot:** Admin review page showing pending actions with approve/reject options
 
 ---
 
-## BEST USE OF MONGODB ATLAS
+# TRACK 3: BEST HACK FOR CLIMATE ACTION
 
-**What to highlight:** Cloud database for data management.
+**Prize:** Reducing climate impact or mitigating a climate problem.
 
-**Talking points:**
+### Slide 1 -- Title
+**OceanGuard -- Climate Action Through Autonomous Cleanup**
+An AI system that doesn't just monitor ocean pollution -- it organizes the response.
 
-- MongoDB Atlas serves as our data mirroring layer for redundancy and resilience.
-- Every critical data type -- drone scans, city monitors, kelp/trash tracks, cleanup operations, donations, and alerts -- is synced to MongoDB Atlas in real time.
-- This ensures that if the primary PostgreSQL database has issues, there's a complete mirror of all environmental data in MongoDB.
-- The sync runs automatically in the background -- no manual intervention required.
-- For a platform coordinating real cleanup operations, data loss isn't an option. MongoDB Atlas gives us that safety net with their free tier, no credit card required.
+### Slide 2 -- The Problem
+- Ocean pollution accelerates climate change by destroying carbon-absorbing ecosystems
+- Phytoplankton produce 50-80% of Earth's oxygen -- declined 40% since 1950
+- Kelp forests sequester 20x more carbon per hectare than terrestrial forests
+- Debris, microplastics, and chemical runoff are killing these ecosystems
+- Nobody is coordinating a systematic response
 
-**Show them:** Mention the mirroring architecture, show the technology page where data flow is visualized. If you have MongoDB Atlas dashboard access, show the collections with real synced data.
+### Slide 3 -- How OceanGuard Fights Climate Change
+- Monitors 20 cities worldwide for kelp health and trash levels in real time
+- Prediction engine forecasts debris drift 6-48 hours ahead
+- Self-plans cleanup operations ranked by urgency
+- AI calls site contacts, generates job listings, collects donations
+- Carbon credit tracking measures conservation impact of every cleanup
+
+### Slide 4 -- Climate Education
+- Interactive Food Chain page shows trophic cascades: sharks down 71% leads to phytoplankton collapse
+- Climate scenario explorer: compare RCP 2.6 (strong action) vs. current trajectory vs. RCP 8.5 (worst case)
+- Worst case: 70% phytoplankton loss, 90% kelp forest loss
+
+**Screenshot:** Food Chain page with pessimistic climate scenario toggled, showing the cascade visualization and stats
+
+### Slide 5 -- End-to-End Impact
+- From detection to cleanup to carbon tracking -- one platform
+- Solana donations fund supplies directly with zero friction
+- School Scoreboard gets the next generation involved
+
+**Screenshot:** Carbon Credits page showing the transaction ledger and accumulation chart
 
 ---
 
-## QUICK REFERENCE: WHICH FEATURES TO SHOW EACH JUDGE
+# TRACK 4: META -- ON-DEVICE AI WITH EXECUTORCH
 
-| Judge | Primary Feature | Secondary Features |
-|-------|----------------|-------------------|
-| Best Design | 3D Globe + Food Chain | Landing page, Cleanup Dashboard layout |
-| Sustainability in Education | School Scoreboard | Admin review, points system |
-| Climate Action | Food Chain (climate scenarios) | Predictions, Carbon Credits |
-| Meta (ExecuTorch) | Edge AI page | Inference simulator |
-| Gemini | AI Reports (streaming) | Data context from 20 cities |
-| ElevenLabs | Robocalling (live call) | Voice narration |
-| Solana | Donation system | Wallet generation, tx signatures |
-| Snowflake | Analytics AI analysis | Custom queries, calling fallback |
-| MongoDB | Data mirroring architecture | Technology page |
+**Prize:** Best use of ExecuTorch for on-device AI.
+
+### Slide 1 -- Title
+**OceanGuard -- Edge AI for Ocean Monitoring**
+Deploying PyTorch models directly onto field hardware for offline, real-time environmental scanning.
+
+### Slide 2 -- Why On-Device Matters
+- Ocean cleanup sites have unreliable or no internet connectivity
+- Cloud-dependent AI creates latency that slows real-time decision-making
+- Field hardware needs to classify threats instantly without round-trips to a server
+- ExecuTorch makes this possible by optimizing PyTorch models for edge deployment
+
+### Slide 3 -- Four ExecuTorch Models
+- Coral Health Classification -- assess reef damage in real time
+- Debris Detection -- identify and categorize marine trash
+- Water Quality Analysis -- measure pollution indicators on-site
+- Species Identification -- catalog marine life during surveys
+- All running at sub-5ms inference on constrained hardware
+
+**Screenshot:** Edge AI page showing the four model cards with specs and latency numbers
+
+### Slide 4 -- Live Inference Simulator
+- Interactive simulator demonstrates real-time inference on sample data
+- Shows model confidence, classification results, and processing time
+- Proof of concept for future hardware deployment at cleanup sites
+
+**Screenshot:** Edge AI page with the inference simulator running, showing results
+
+---
+
+# TRACK 5: BEST USE OF GEMINI API
+
+**Prize:** Best AI-powered app using Google Gemini.
+
+### Slide 1 -- Title
+**OceanGuard -- Gemini-Powered Environmental Intelligence**
+Turning raw ocean data into actionable reports with Gemini 2.0 Flash streaming.
+
+### Slide 2 -- What We Built
+- AI Reports page generates comprehensive environmental analysis
+- Gemini 2.0 Flash analyzes live data from all 20 monitored cities
+- Input: kelp health ratings, trash levels, city scores, track movements, historical trends
+- Output: full written report with specific findings and recommendations
+
+### Slide 3 -- Real-Time Streaming
+- Reports generate with live streaming -- text appears word by word as Gemini writes
+- Users select date range and report type for targeted analysis
+- Every report is unique because it's built from current database state
+- Not canned templates -- genuine AI analysis of real environmental data
+
+**Screenshot:** AI Reports page mid-generation, showing streamed text appearing in real time
+
+### Slide 4 -- Why Gemini
+- Gemini 2.0 Flash provides fast, high-quality analysis with streaming support
+- Handles complex multi-city datasets with kelp density, trash concentrations, and trend data
+- Transforms data that would take hours to analyze manually into instant actionable intelligence
+
+**Screenshot:** A completed AI report showing analysis with city-specific findings
+
+---
+
+# TRACK 6: BEST USE OF ELEVENLABS
+
+**Prize:** Natural, human-sounding audio for immersive experiences.
+
+### Slide 1 -- Title
+**OceanGuard -- AI Voice That Makes Real Phone Calls**
+ElevenLabs powers a conversational AI agent that screens cleanup sites over the phone.
+
+### Slide 2 -- The Feature
+- OceanGuard autonomously calls site contacts to screen cleanup locations
+- The voice on the other end is ElevenLabs -- natural, human-sounding, not robotic
+- Full multi-turn conversation: the AI introduces itself, explains the proposed cleanup, asks follow-up questions
+- Topics covered: access, permits, timing, site conditions, safety concerns
+
+### Slide 3 -- How It Works
+- AI generates dynamic responses based on what the person actually says (OpenAI + Snowflake fallback)
+- ElevenLabs converts each response to speech in real time
+- Twilio handles the phone call and speech recognition
+- Live transcript updates on the dashboard as the call happens
+- Fallback: if ElevenLabs audio is unavailable, seamlessly switches to Polly.Amy (British accent) to match tone
+
+**Screenshot:** Cleanup Dashboard with an expanded operation showing the call button and a live transcript of an ongoing call
+
+### Slide 4 -- Why ElevenLabs Matters
+- The difference between a system that feels automated and one that feels like a real person
+- Natural voice builds trust with site contacts -- they're more likely to engage
+- Dynamic TTS means every call sounds different because every response is generated fresh
+
+---
+
+# TRACK 7: BEST USE OF SOLANA
+
+**Prize:** Best use of Solana's fast, low-cost blockchain.
+
+### Slide 1 -- Title
+**OceanGuard -- Blockchain-Powered Cleanup Donations**
+Real Solana transactions funding real ocean cleanup operations.
+
+### Slide 2 -- What We Built
+- Full donation system running on Solana devnet
+- Users generate a wallet in-browser, request a devnet airdrop, and donate
+- Donations linked to specific cleanup operations with GoFundMe-style progress bars
+- Four supply categories: Trash Bags & Supplies, Safety Equipment, Drone Maintenance, Research Fund
+
+### Slide 3 -- Real On-Chain Transactions
+- Every donation creates a real Solana transaction with a verifiable signature
+- Transaction signatures link directly to Solana Explorer
+- Donation records stored in database and synced with blockchain state
+- Funding progress updates in real time per operation
+
+**Screenshot:** Donation section showing wallet balance, donation form with supply categories, and a completed transaction with Solana Explorer link
+
+### Slide 4 -- Why Solana
+- Near-zero transaction costs -- fees don't eat into donations
+- Instant confirmation -- donors see their impact immediately
+- Transparent -- every transaction is publicly verifiable on-chain
+- Scalable -- can handle high-frequency micro-donations without bottlenecks
+
+---
+
+# TRACK 8: BEST USE OF SNOWFLAKE API
+
+**Prize:** Best use of Snowflake's LLM capabilities via REST API.
+
+### Slide 1 -- Title
+**OceanGuard -- Snowflake Cortex for Ocean Data Intelligence**
+LLM-powered analysis and a dual-role integration as both analytics engine and calling fallback.
+
+### Slide 2 -- Analytics Integration
+- Analytics page integrates Snowflake Cortex for AI-powered data analysis
+- Three analysis modes: Overview, Predictions, City Comparison
+- Custom query mode: ask natural language questions about ocean data
+- Snowflake handles trend detection, anomaly identification, and cross-city comparison
+
+**Screenshot:** Analytics page showing an AI-generated analysis result from Snowflake Cortex
+
+### Slide 3 -- Calling System Fallback
+- Snowflake Cortex also serves as the fallback LLM for the robocalling system
+- If the primary model (OpenAI) is unavailable, the system seamlessly switches to Snowflake for generating conversational responses
+- Ensures the calling system never goes down -- always has an LLM available
+- Dual-role: analytics engine + reliability layer
+
+### Slide 4 -- Why Snowflake
+- Single CURL command to add LLM capabilities
+- Handles complex analytical queries on structured environmental data
+- Free student trial made it accessible for our team
+- REST API integration was straightforward and fast to implement
+
+---
+
+# TRACK 9: BEST USE OF MONGODB ATLAS
+
+**Prize:** Best use of MongoDB Atlas for data management.
+
+### Slide 1 -- Title
+**OceanGuard -- MongoDB Atlas for Data Resilience**
+Real-time mirroring of all critical environmental data for zero-downtime operations.
+
+### Slide 2 -- What We Built
+- MongoDB Atlas mirrors every critical data type in real time:
+  - Drone scans, city monitors, kelp/trash tracks
+  - Cleanup operations, donations, alerts
+- Automatic background sync -- no manual intervention
+- Complete data redundancy alongside our primary PostgreSQL database
+
+### Slide 3 -- Why It Matters
+- OceanGuard coordinates real cleanup operations -- data loss isn't an option
+- If the primary database has issues, MongoDB Atlas has a complete copy
+- Environmental data is irreplaceable -- you can't re-scan yesterday's ocean conditions
+- Atlas free tier made this possible with no credit card required
+
+**Screenshot:** Technology page showing the data flow architecture diagram
+
+---
+
+# TRACK 10: BEST .TECH DOMAIN NAME
+
+**Prize:** .Tech domain for up to 10 years + desktop microphones.
+
+### Slide 1 -- Title
+**OceanGuard.tech -- The Future of Ocean Conservation**
+A platform built to last, deserving of a domain that reflects its ambition.
+
+### Slide 2 -- Why OceanGuard Deserves a .Tech Domain
+- OceanGuard isn't a weekend project -- it's a production-ready platform with 10+ integrated features
+- The .tech domain represents exactly what we are: a technology-first approach to environmental action
+- OceanGuard.tech would be the permanent home for:
+  - Real-time ocean monitoring across 20 cities
+  - Autonomous cleanup coordination powered by AI
+  - School competition platform for the next generation
+  - Public donation portal for direct environmental impact
+
+### Slide 3 -- Built to Expand
+- The platform is designed for real-world deployment beyond the hackathon
+- Hosting on a .tech domain gives us a professional, memorable presence
+- Desktop mics would enable our team to continue collaborating remotely as we scale
+- A 10-year domain commitment matches our long-term vision for ocean conservation technology
+
+**Screenshot:** Landing page hero section showing the full OceanGuard branding
+
+---
+
+# QUICK REFERENCE TABLE
+
+| Track | Slides Focus | Key Screenshot |
+|-------|-------------|----------------|
+| Best Design | 3D Globe, Food Chain, Dashboard UX | Globe with layers + Food Chain |
+| Sustainability in Education | School Scoreboard, points, admin | Leaderboard + school profile |
+| Climate Action | Food Chain cascades, predictions | Climate scenarios + Carbon Credits |
+| Meta (ExecuTorch) | Edge AI models, inference sim | Edge AI page with simulator |
+| Gemini API | AI Reports, streaming | Report mid-generation |
+| ElevenLabs | Robocalling voice, live transcript | Call transcript on dashboard |
+| Solana | Donations, wallet, tx signatures | Donation form + Explorer link |
+| Snowflake API | Analytics AI, calling fallback | Analytics AI analysis result |
+| MongoDB Atlas | Data mirroring architecture | Technology data flow diagram |
+| .Tech Domain | Platform vision, expansion | Landing page hero |

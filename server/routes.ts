@@ -14,6 +14,7 @@ import { registerLiveOpsRoutes } from "./liveops";
 import { registerVoiceRoutes } from "./voice";
 import { registerTrustRoutes } from "./trust";
 import { registerForecastRoutes } from "./forecast";
+import { registerDroneRoutes } from "./drone";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
@@ -28,6 +29,7 @@ export async function registerRoutes(
   setupTwilioBridge(httpServer);
   registerVoiceRoutes(app);
   registerForecastRoutes(app);
+  registerDroneRoutes(app);
   app.get("/api/scans", async (req, res) => {
     const since = req.query.since ? new Date(req.query.since as string) : undefined;
     if (since) {

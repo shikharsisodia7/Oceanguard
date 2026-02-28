@@ -22,6 +22,7 @@ Key architectural decisions include:
 - **Data Management**: **PostgreSQL** serves as the primary database, with **MongoDB Atlas** for data mirroring of scans, cities, tracks, cleanups, donations, and alerts.
 - **Blockchain Integration**: **Solana devnet** is used for processing cleanup supply donations, enabling transparent and traceable funding.
 - **Interactive Experiences**:
+    - **Drone Demo**: A full drone operator console simulation (`/drone-demo`) with SVG map, waypoint placement, animated drone flight, canvas camera feed (RGB/IR), live HUD telemetry (battery, signal, altitude, speed, GPS), probabilistic detection system, scan mode, mission reports (Groq AI), voice narration (ElevenLabs), and mission replay.
     - **Ocean Response Game**: A real-time pollution response game on a California coast SVG map with resource management and AI briefings.
     - **LIVE OPS**: A real-time incident feed simulating ocean threats and cyber attacks, featuring an incident console, AI briefings, voice alerts, and a scoring system.
     - **Responsible AI Dashboard**: A dedicated page for ethical AI principles, model audit trails, social impact metrics, and an AI decision pipeline.

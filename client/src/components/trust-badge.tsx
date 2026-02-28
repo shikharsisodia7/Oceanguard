@@ -97,14 +97,13 @@ export function TrustBadge({ entityType, entityId, entityData, compact = false }
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Badge
-          variant="outline"
-          className={`${config.badgeClass} ${compact ? "text-[8px] px-1 py-0 gap-0.5" : "text-[9px] px-1.5 py-0 gap-1"}`}
+        <div
+          className={`inline-flex items-center rounded-md border whitespace-nowrap font-semibold ${config.badgeClass} ${compact ? "text-[8px] px-1 py-0 gap-0.5" : "text-[9px] px-1.5 py-0 gap-1"}`}
           data-testid={`trust-badge-${entityType}-${entityId}`}
         >
           <Icon className={compact ? "h-2.5 w-2.5" : "h-3 w-3"} />
           {!compact && config.text}
-        </Badge>
+        </div>
       </TooltipTrigger>
       <TooltipContent side="top" className="max-w-[240px]">
         <div className="space-y-1">

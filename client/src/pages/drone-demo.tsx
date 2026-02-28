@@ -933,23 +933,49 @@ export default function DroneDemo() {
           <div className="p-3 border-b border-border space-y-1.5">
             <h3 className="text-xs font-semibold text-muted-foreground uppercase">Controls</h3>
             {missionState === "idle" && (
-              <p className="text-[10px] text-muted-foreground">Select a coastal zone on the map to begin</p>
+              <div className="space-y-2">
+                <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/30">
+                  <p className="text-xs font-medium text-cyan-400 mb-1">Step 1: Select a Zone</p>
+                  <p className="text-[10px] text-muted-foreground">Click one of the labeled zones on the map (e.g. SF Bay, Monterey)</p>
+                </div>
+                <div className="space-y-1">
+                  {ZONES.map(zone => (
+                    <Button
+                      key={zone.id}
+                      variant="outline"
+                      className="w-full h-7 text-[10px] justify-start gap-2"
+                      onClick={() => {
+                        setSelectedZone(zone.id);
+                        setMissionState("waypoints");
+                        addLog(`Zone selected: ${zone.name}. Click map to set waypoints.`);
+                      }}
+                      data-testid={`button-select-zone-${zone.id}`}
+                    >
+                      <MapPin className="h-3 w-3 text-cyan-400" />
+                      {zone.name}
+                    </Button>
+                  ))}
+                </div>
+              </div>
             )}
             {missionState === "waypoints" && (
-              <>
-                <p className="text-[10px] text-muted-foreground">Click map to place waypoints ({waypoints.length}/6)</p>
+              <div className="space-y-1.5">
+                <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/30">
+                  <p className="text-xs font-medium text-cyan-400 mb-1">Step 2: Set Waypoints</p>
+                  <p className="text-[10px] text-muted-foreground">Click on the map to place 2-6 waypoints ({waypoints.length}/6)</p>
+                </div>
                 <Button
-                  className="w-full h-8 text-xs gap-1"
+                  className="w-full h-9 text-sm font-semibold gap-1.5"
                   disabled={waypoints.length < 2}
                   onClick={startMission}
                   data-testid="button-start-mission"
                 >
-                  <Play className="h-3 w-3" /> Start Mission
+                  <Play className="h-4 w-4" /> Start Mission
                 </Button>
                 <Button variant="outline" className="w-full h-7 text-[10px]" onClick={() => setWaypoints([])} data-testid="button-clear-waypoints">
                   Clear Waypoints
                 </Button>
-              </>
+              </div>
             )}
             {(missionState === "flying" || missionState === "scanning") && (
               <>

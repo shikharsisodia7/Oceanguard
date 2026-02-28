@@ -1,0 +1,159 @@
+
+🌎 APIs, Hackpacks, and Resources  🌎
+General
+H4H Main Website
+H4H Ultimate Guide
+Getting Started
+To work together on a team (and to submit your project) you can all code together on a GitHub Repository!
+
+Create a GitHub account and install GitHub desktop (if you haven’t already)
+Check out these slides from ACM’s Collaborative Coding Workshop!
+A beginner’s guide on how to use Github
+Other ways of collaborating
+Note: it is still required to submit a public link to your project/repository on GitHub! Additionally, these platforms sometimes run into issues with Git!
+
+Collaborative environment for web development - CodeSandbox
+Teletype for Atom
+Liveshare for Visual Studio Code
+Zed editor
+Mentors & Getting Help
+The mentors at Hack for Humanity are here to help you! Although mentors cannot give you code, they can help guide you through your project. As mentors are volunteering their time, make sure to be patient and utilize their availability before they leave!
+
+Also feel free to ask any questions in the Discord #help channel!
+
+Mentors can help you with:
+Ideation
+Your DevPost and presentation
+Technical issues
+And more!
+Using AI for Development
+We live in a world that uses AI, both in your projects and for development. However, we have specific rules (outlined in the Ultimate Guide) that you must abide by to create an environment of learning and fairness. The main way to be safe is to use an AI model from the following methods:
+(Recommended solution) Github Copilot + VSCode
+Free for students, integrates with the best code editor, and used in the industry all the time!
+Cursor / Windsurf
+Web versions of ChatGPT, Claude, etc
+Note that not all AI development solutions are free, and we will not reimburse you if you choose to spend money, so keep that in mind!
+Frontend
+What is a frontend? A frontend is the part of a software application or website that users interact with directly. It includes the user interface (UI), design, and user experience (UX) elements, typically built using technologies like HTML, CSS, and JavaScript. The frontend communicates with the backend to fetch and display data dynamically.
+
+In other words, a frontend is what your project will actually look like and feel like! For example, this could be a website, mobile app, video game, and much much more!
+Websites
+There are lots and lots of frameworks for building websites. Although you could make a website from scratch using HTML, JavaScript, and CSS, you might as well use or learn a framework for your project! Web frameworks help you create more sophisticated websites that can reuse components and make your life easier.
+
+Since there are so many different frameworks, here is a list of a few popular ones:
+React
+Created by Facebook
+Coded in JavaScript
+Next.js
+Build on React
+Coded in JavaScript
+Allows for server-side rendering 
+Vue.js
+Coded in JavaScript
+Mobile Apps
+For cross-platform apps (runs on both Apple and Android) some options are:
+Flutter
+Created by Google
+Coded in Dart (basically OOP and strongly typed version of JavaScript)
+ACM’s Mobile App Development Workshop: Slides
+React Native
+Created by Facebook
+Coded in JavaScript
+
+Note: Both of these frameworks can run in any IDE (usually VSCode).
+
+To run on Apple/iOS you MUST own a device that runs macOS (you need XCode). You can also simulate an iOS device on your macOS.
+
+To run on Android it is recommended by Google to use its own IDE, Android Studio. You can also simulate an android device on your Windows or macOS.
+UI/UX
+Color Hunt - Useful Color Palettes 
+Behance - Creative Design Inspiration
+Dribbble - Another Website for Creative Design Inspiration
+UX Archive - Showcase of User Flows for Mobile Apps
+The Noun Project - Useful Icons
+Apple Resources
+Apple Human Interface Guideline
+Apple Developer Documentation
+SF Symbols - Useful Symbols / Icons!
+Backend
+What is a backend? A backend is the part of a software application that operates behind the scenes, handling data processing, business logic, and database management. It communicates with the frontend by receiving requests, processing them, and sending back the appropriate responses. The backend is typically built using programming languages like Python, Java, Node.js, or Go and interacts with databases such as PostgreSQL, Firebase, or MongoDB.
+
+In other words, a backend is the secret sauce and logic behind your frontend! For example, this could be an API, database, and much much more!
+
+Note: your backend does not need to be in the same language as your frontend! Through the magic of APIs ✨
+Your Own API
+The simplest and easiest API frameworks are Flask (Python) and Express (JavaScript):
+Flask - a simple Python framework for creating an API
+Express.js - a simple Javascript framework for creating an API
+ACM & ACM-W’s Backend Development Workshop: Slides + Resources
+
+Note: you do not need to host your backend in the cloud! You can run your server locally on SCU’s wifi and connect to the local IP address of your server on the frontend!
+Databases
+There are many different types of databases but for simplicity, lets go over relational and non-relational databases. 
+
+Relational databases (SQL) store data in structured tables with predefined schemas, using relationships between tables. Non-relational databases (NoSQL) use flexible data models like key-value pairs, documents, or graphs, allowing for scalability and handling unstructured or semi-structured data efficiently. SQL databases are ideal for complex queries and structured data, while NoSQL databases excel in handling large-scale, dynamic, and distributed applications.
+
+
+Example relational databases:
+MySQL
+PostgreSQL
+
+Example non-relational database:
+Firebase
+MongoDB
+
+ACM-W’s Firebase Workshop: Slides
+APIs & Libraries
+What is an API? An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with each other. It defines how requests and responses should be structured, enabling developers to integrate and interact with external services, databases, or systems without needing to understand their internal workings.
+
+In other words, an API is a way of using a service provided by another application. For example, this could be a Discord bot, database, Spotify services, and much much more!
+
+Mega list of Public APIs
+Feel free to google some too!
+Most services and companies have free APIs for you to use!
+AI Language Processing
+Groq - Easy and free access to LLM APIs (Meta Llama, Mistral, Google Gemma, OpenAI Whisper, etc.)
+AMD (one of our sponsors!)
+AI Developer Program
+AI & HPC Cloud Access
+Quick Start Tutorial
+Image Processing and Computer Vision
+OpenCV
+Google Cloud Vision
+Clarifai - Image Recognition API & ML model platform
+Machine Learning & Data Science
+Tensorflow
+Pytorch
+CUDA
+Scikit-learn
+Pandas
+Messaging & Emailing
+Twilio - SMS, voice, and video messaging
+Note: you can also send texts via email
+MailChimp - Sending emails
+Note: there are also free libraries that can send emails
+Meta/Instagram/Facebook / Twitter / Discord - Social Information, Postings, and Networks
+Geolocation
+Yelp
+Google maps
+Cloud Services
+Amazon Web Services (AWS), Microsoft Azure, Google Cloud
+Cloud provided services
+Chatbots & LLMs
+Speech-to-Text & Text-to-Speech
+Translation
+Cognitive Services (Speech & Image Recognition APIs)
+Virtual Machines (to host your code & database)
+Servers to store your information
+“Search” capabilities
+And much more!
+Other APIs and Libraries
+Spotify / Soundcloud - Music!
+
+If there is a website/company/service you want to utilize in your project, search for if they have a free API! More often than not, you will find something you can use.
+Miscellaneous Resources
+Build your own (insert technology here): https://github.com/danistefanovic/build-your-own-x 
+Student Developer Pack - GitHub (free services!): https://education.github.com/pack 
+Tech Resources for Computer Science and Academic Communities: https://github.com/Microsoft/computerscience
+List of Popular Technologies in 2024: Stack Overflow Developer Survey 2024
+

@@ -1,0 +1,282 @@
+
+
+The Ultimate Hack For Humanity Guide 2026
+We're pumped to see you at Hack For Humanity on February 28 - March 1, 2026! Here's a comprehensive guide of everything you need to know about Hack For Humanity.
+Quick Links 🔗
+Main website
+Registration Form
+Discord
+Devpost
+Hack Pack
+Table of Contents:
+Quick Links 🔗	1
+H4H Mission 🌎	2
+Sponsor Opportunities! 🚨👀	3
+WebSpatial - Bring the Web to Space ☄️	 3
+AMD - AI Hardware + Software = Success 🧑‍💻	3
+CrowdStrike - Stopping Breaches w/ AI-enabled Tooling	4
+ElevenLabs - Leading AI Speech Models	4
+Venue & Platform 📍	5
+Hacking	7
+Registration & Team Formation 	7
+Rules	7
+Rules regarding AI	8
+Project Submission & Judging	8
+BroncoCTF	10
+Agenda 📅	11
+Hardware 	13
+Ciocca Center x Hack for Humanity Pitchathon 	14
+FAQs❓ 	15
+H4H Mission 🌎
+Hack for Humanity is a hackathon focused on designing and creating projects for social good. You’re probably thinking “wow, that’s a pretty broad topic” and you’d be exactly right. Hack for Humanity is all about taking a broad topic and narrowing your focus to create something groundbreaking, practical, relevant, and most importantly fun! We encourage you to read through this entire guide so you’re the most prepared to win some amazing prizes.
+
+This year, Hack for Humanity will be taking place in Heafey Hall. Santa Clara University’s campus, while beautiful, can be confusing to navigate, so keep reading to find resources on exactly where everything will take place, from workshops and entertainment to important announcements and judging.
+
+This year, we are encouraging non-technical majors to get involved and contribute their unique perspectives and skills. We work closely with the Ciocca Center for Entrepreneurship and Innovation, as well as companies from industry leaders to startups, that rely on more than just people with programming skills. Whether you want to create your first project start-to-finish or find the startup idea you’ve been looking to take public, Hack for Humanity is so much more than a typical hackathon. This is a great way for you to work with a team, learn about the design process, solve a humanitarian problem, and put your coding skills to the test! 
+
+Teams are encouraged to come prepared with an idea beforehand and create a project worth talking about in 24 hours. Projects can be in areas such as Web, Android/iOS, IoT, AI/ML, Robotics, Arduino/Raspberry Pi, VR/AR, Cybersecurity, or anything else you can think of! This is your shot at working with technologies not normally obtainable for personal projects, such as AI drivers via AMD, AR/VR applications via WebSpatial, and even AI voice applications via ElevenLabs.
+
+However, at the end of the day, we’re so excited you’re here with us to learn and have fun this weekend. We’ve spent a lot of time reaching out to companies, prepping learning materials, and thinking about YOUR experience in Hack for Humanity.
+
+Happy Hacking!
+SCU ACM & ACM-W Teams <3
+Sponsor Opportunities! 🚨👀
+WebSpatial - Bring the Web to Space ☄️
+About Webspatial:
+WebSpatial, owned by ByteDance, is the pioneer of bringing any website to AR/VR space, purely by building off of modern frontend technologies. Take your React or HTML/CSS/JS code and watch as the SDK brings your website to life inside of VisionOS for the Apple Vision Pro.
+
+About the SDK:
+The WebSpatial SDK is designed to be a quick addition to your existing project, simplifying the gap between 2D and 3D space. We recommend you check out the Introduction, Getting Started Example, and Core Concepts 
+
+How you can get started:
+ACM will be hosting various workshops from users and developers of WebSpatial to get you started, as well as providing AR/VR hardware during the hackathon to show off your spacialized app!
+AMD - AI Hardware + Software = Success 🧑‍💻
+About AMD:
+AMD is a global leader in high-performance computing, powering everything from consumer laptops to the world’s fastest supercomputers. AMD delivers the hardware foundation for modern AI, gaming, and high-performance applications.
+About AMD Technology:
+The AMD Developer Cloud gives developers access to powerful AMD GPUs and CPUs for AI workloads, training, inference, and experimentation. Use the Dev Cloud to:
+Run and benchmark AI/ML workloads on AMD Instinct GPUs
+Prototype large-scale models and pipelines
+Deploy and test applications in a real data-center environment
+How to Get Started:
+ACM will be hosting workshops led by AMD engineers to help you get set up on the AMD Developer Cloud, understand Ryzen AI and local AI acceleration, and optimize your application for AMD hardware
+CrowdStrike - Stopping Breaches w/ AI-enabled Tooling
+About CrowdStrike:
+CrowdStrike is an industry leader in professional cybersecurity software, protecting the most important systems in the world from all kinds of threats. From concrete applications such as Falcon, to services such as endpoint security and IT automation, CrowdStrike is a household name in the cybersecurity space.
+ElevenLabs - Leading AI Speech Models
+About ElevenLabs:
+ElevenLabs is the leading AI voice platform trusted by millions of users to create lifelike speech in any voice and style. Their technology powers everything from content creation and accessibility tools to conversational AI agents and entertainment.
+
+About ElevenLabs Technology:
+Deploy natural, human-sounding agents in 32 languages with leading accuracy and ultra low latency in voice or chat. Connected to your knowledge base and tools, their agents handle complex workflows to deliver faster resolutions with enterprise-grade reliability and control. Get started here with their template agents or build your own from scratch. Additionally, their hacker guide can be found here
+
+Additionally, ALL participants get 1 month free of the Creator tier ($22 value), the top 3 prize winners receive 3 months of the Pro tier ($297 value PER team member), and winners of the Best Project Built with ElevenLabs prize get 6 months of the Scale tier ($1,980 value PER team member)
+Venue & Platform 📍
+The hackathon will take place in Heafey Hall at Santa Clara University. You can park according to the following map:
+
+You will have access to the entire space, excluding professor offices and certain labs. Any labs you have access to will have a “No Food or Drinks” sign outside of it, as this is university policy. Food will be served in the Heafey Atrium unless otherwise specified. Mentors and hackathon organizers will also be here, so feel free to stop by and get some help throughout the day. 
+
+Speaking of which, you are more than welcome to stay in the building overnight, but the doors will lock after ~8pm. If you get locked out, either contact a team member or the Discord for an organizer to get you. Please note that we are NOT reimbursing travel/hotel expenses.
+
+Announcements, mentorship, team formation, and general shenanigans will take place on Discord! You need to get the H4H 2026 role by reacting to the message in the #roles channel to see all announcements.
+In the #roles channel
+
+You’ve done it right if you can see these channels:
+
+
+Hacking
+Registration & Team Formation
+Every hacker must be registered on both the Registration Form and Devpost
+Teams can be 2-6 members, no solo hackers and no teams greater than 6
+Don’t have a team? No problem! Join the Discord via the instructions above and use the #team-formation channel to connect with fellow hackers
+ACM & ACM-W events leading up to the hackathon are also great in-person ways to meet people!
+Make sure to add your teammates on your Devpost submission (detailed below)
+We also require a team check-in form day-of, but you don’t have to worry about that now
+Rules
+We take our rules extremely seriously. If we find you violate any of these rules, we will expel you from the hackathon.
+Teams should be made up exclusively of 2-6 students who are not mentors, judges, or sponsors.
+Teams can gain advice and support from organizers, mentors, sponsors, and other participants.
+All work on a project should be done at the hackathon.
+Note regarding hardware projects: Any hardware can be brought in with ANY amount of progress, but all software must be created during the hackathon
+Teams can use an idea they had before the event.
+Rough mock ups done on paper or a drawing app are allowed, but tools that can take designs and turn them into code (ex: Figma) are NOT allowed
+Pre-made video game assets, from the internet or made by you, are ALLOWED
+Teams should be working on a new project. Adding new features to existing projects is not allowed to be submitted as a hackathon project.
+Github repos MUST be made after 10am on 2/28.
+Teams can use libraries, frameworks, or open-source code in their projects. Working on a project before the event and open-sourcing it for the sole purpose of using the code during the event is against the spirit of the rules and is not allowed.
+Teams must stop hacking once the time is up. However, teams are allowed to debug and make small fixes to their programs after time is up. 
+Ex: If during demoing your hack you find a bug that breaks your application and the fix is only a few lines of code, it's okay to fix that. Making large changes or adding new features is not allowed.
+Projects that violate the rules of Hack for Humanity are not allowed.
+Rules regarding AI
+We encourage you to leverage AI tools during the hackathon, both in your projects and during development, however we seek to cultivate a learning environment that is fair to everyone. Therefore, participants may use AI tools (e.g. ChatGPT, GitHub Copilot, Claude, etc.) for assistance such as writing code, debugging, or brainstorming ideas.
+
+All submitted code must be substantially written and understood by your team. Judges WILL question your implementations, design choices, and codebase knowledge, where lackluster answers will not result in a win for your team.
+Project Submission & Judging
+The Devpost submission for your project is EXTREMELY important. Not only does it help the judges re-review your project to decide winners, it serves as a portfolio for your resume of what you created.
+After you form a team & decide your idea on Saturday, start your devpost submission. You can go back later to add screenshots and write up.
+Before 9:00am on Sunday, you must submit your project on Devpost and have a public Github repository.
+Submitting your project as soon as you create your submission allows you to edit at any point during the hackathon, but ensures that your project gets auto-submitted at the deadline so you can’t miss it!
+
+
+
+To submit:
+Head to https://hack-for-humanity-2026.devpost.com/ 
+Start a submission by clicking Enter a Submission:
+
+We will be awarding prizes to the top three teams, as well as many side prizes, which will be judged on the following five main aspects:
+
+Technology
+How technically impressive was the hack? Was the technical problem the team tackled difficult? Did it use a particularly clever technique or did it use many different components? Is it a scalable design/solution?
+Polish
+Did the team put thought into the user experience? For a website, this might be about how beautiful the CSS or graphics are. For a hardware project, it might be about how good the human-computer interaction is.
+Innovativeness
+Does the hack show the team thought “outside of the box”? Does it have a certain “wow factor” to it? Is it different compared to previous solutions?
+Social Impact
+How much good could this hack bring to others in the specific theme?
+Project Completeness
+Is there a demo of the product’s functionality? Can major user action flows be completed without significant obstacles?
+
+Judging will take place at ~9:30am, but you and your team should be in the Heafey Atrium by 9:00am for announcements. You will be assigned judge tables, at certain time slots. Your team is responsible for locating the proper judges and failing to do so will result in your project missing that judging round. All teams will present twice, which will consist of 4 minutes for presenting/demo and 1 minute for questions.
+BroncoCTF
+Cybersecurity enthusiasts! BroncoCTF is an additional competition happening in parallel with Hack for Humanity. It is a Capture the Flag event, which translates to “security-themed competition.”
+
+In BroncoCTF, teams of 1-4 students solve various cybersecurity challenges by hunting for secret flags hidden in programs, cryptosystems, files, and even games! Use your ethical hacking skills to solve challenges involving real-world technologies.
+
+You can use BroncoCTF to take a break from hacking and try to solve some technology-themed digital puzzles. Or, you can focus your efforts on it to try and secure one of the in-person-exclusive CTF prizes! People from around the world (yes, world - we’ve had “competitors” from Antarctica) will be participating in the challenges too. Test your mettle and see how you stand among the greatest minds in cybersecurity.
+
+To Participate in BroncoCTF specifically:
+Join the BroncoCTF Discord for announcements and assistance at https://discord.gg/Pw7kXjgvc7
+Register for an account on our CTFd page (competition site) at https://broncoctf.ctfd.io/
+If you can use your SCU/school email, please do so
+Check-in at the BroncoCTF Table to be eligible for prizing
+Read the rules, form your team, and prepare to start hacking on Saturday!
+
+The CTF begins at 11:00 AM on Saturday, and lasts 24 hours until 11:00 AM Sunday. The top three In Person teams and the best Solo (who check-in at the BroncoCTF table) will win prizes, which will be announced at the same time as the Hack for Humanity prizes.
+
+For more information about CTFs in general, check out BroncoSec’s CTF Pack.
+Good luck and happy hacking!
+
+Agenda (events subject to change) 📅 
+Day One: February 28th 2026 *all times are PST
+
+9:00 AM
+Networking Breakfast 🍳✅
+SCDI Courtyard
+10:00 AM
+Opening Keynote 📝
+SCDI Courtyard
+10:30 AM
+Team Formation 🤝
+SCDI Courtyard
+11:00 AM
+Hacking & BroncoCTF Begins! 💻
+SCDI Courtyard
+11:00 AM
+Git It All Together 💻
+Bergin 116 
+11:30 AM
+Hacking into CTFs Workshop: BroncoSec’sTips and Tricks 🔐
+Bergin 116
+12:00 PM
+Getting Started w/ React + Bringing your website to life with WebSpatial ⚛️
+Bergin 116
+1:00 PM
+Lunch Break! 🥪 ft. Shawarma
+Heafey Atrium
+2:00 PM
+Backend Workshop: Flask + Firebase Workshop 📁🔥
+Bergin 116
+3:00 PM
+AMD Workshop 🥽
+Bergin 116
+4:00 PM
+LEGO Break 🧱
+Heafey Atrium
+6:30 PM
+Dinner 🍕
+Heafey Atrium
+7:30 PM
+Feeling Stuck? How to Frame Your Project 😵‍💫
+Bergin 116
+8:00 PM
+How to Present Your Projects to The World 🌍
+Bergin 116
+9:30 PM
+Ice Cream Break 🍨
+Heafey Atrium
+10:30 PM
+Games 🎲🕺
+Mocktails ft. Red Bull 🪫
+Heafey Atrium
+11:00 PM
+RAVE MUSIC 🎧
+Heafey Atrium
+
+
+Day Two: March 1st 2026 *all times are PST
+
+3:00 AM
+Ramen Snack Drop 🍜
+Heafey Atrium
+8:00 AM
+Breakfast + Coffee Break! ☕️
+Heafey Atrium
+8:30 AM
+Devpost Submission Q&A ❓
+Heafey Atrium
+9:00 AM
+DevPost Submissions Due! 📝
+
+
+9:30 AM
+Demos and Judging Begin! 🤔
+Various Heafey Rooms
+11:00 AM
+BroncoCTF Closes! 🧑‍💻
+
+
+11:45 AM
+Finalist Presentations 🎤
+Heafey Atrium
+1:00 PM
+Winners Announced! 🤑🏆💯
+Heafey Atrium
+
+
+Hardware
+ACM and WebSpatial will be providing limited hardware, such as Raspberry Pi boards, AR/VR headsets, and other such products during the hackathon. These will be available from the following rental booths:
+ACM Rentals
+ACM will provide the following hardware for participants:
+4x Raspberry Pi 5
+Pinq Development Boards
+And more!
+To get access to this hardware, we will ask for your ID (or similar item) as collateral. This hardware will be available from the time hacking begins to the last stage of your judging cycle (ex: 1st round exits give them back right away, finalists after prize announcements)
+WebSpatial Rentals
+WebSpatial will be bringing one Apple Vision Pro headset for the purposes of testing apps with WebSpatial technology. This is PURELY for testing purposes and will not be available for the first round of judging, so make sure you have the visionOS simulator set up on a MacBook. Finalists may have access to the headset, but this is not confirmed.
+
+During the hackathon, please visit the designated WebSpatial table in the Heafey Atrium to test with this hardware!
+
+Ciocca Center x Hack for Humanity Pitchathon
+The Ciocca Center and INFORMS, a new business school club this year, are working with Hack for Humanity to bring the tech world closer to the business world. We’re doing that via a Pitchathon, a competition with real VCs and startup founders looking for projects to potentially fund! Taking place 1 week after the hackathon, this gives you and your team a chance to partner with students and mentors from the business school at SCU to refine your product, create your pitch, and ultimately get your app ready for the startup world!
+
+FAQs❓
+Q: Do I need to attend in-person the entire time?
+A: We require all team members to check in on Saturday in-person with us, but you are free to leave the venue after the opening keynote. For judging, we require that at least one team member be in-person to present. If your team has a unique circumstance, reach out to us.
+
+Q: What prizes are available for Hack for Humanity?
+A: Our Prize Guide is your go-to resource for prizes and side prizes! Check it out here!
+
+Q: I’m a beginner hacker, where should I start to prepare?
+A: We recommend you attend ACM & ACM-W events leading up to the hackathon, the #resources channel in Discord, and our full-blown Hack Pack!
+
+Q: Who can I reach out to during the hackathon?
+A: You can find our hackathon organizers and our wonderful mentors (meet them here!) wearing green lanyards with nametags.
+
+Q: I just wanna vibe to some music!
+A: That’s not really a question, but feel free to play some hackathon tunes using this Spotify playlist (also playing through the event)!
+
+Q: I have more questions, where should I ask?
+The Hack For Humanity team will be on Discord and available at the #help channel! We’ll also be having mentors, to help you through your coding process! Feel free to hit us up on Discord or email us at acm@scu.edu and acmw.scugirls@gmail.com
+
+
+

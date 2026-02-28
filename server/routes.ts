@@ -10,6 +10,7 @@ import { setupTwilioBridge, subscribeToTranscript, getActiveCallTranscript, proc
 import twilio from "twilio";
 import { analyzeOceanData, isSnowflakeConfigured, snowflakeCortexComplete } from "./snowflake";
 import { registerGameRoutes } from "./game";
+import { registerLiveOpsRoutes } from "./liveops";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
@@ -969,6 +970,7 @@ Make the jobs realistic: include relevant certifications like PADI, FAA Part 107
   });
 
   registerGameRoutes(app);
+  registerLiveOpsRoutes(app);
 
   return httpServer;
 }

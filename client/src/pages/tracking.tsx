@@ -28,6 +28,7 @@ import {
   ChevronLeft,
   ChevronRight,
   AlertTriangle,
+  Box,
 } from "lucide-react";
 
 function getRatingColor(rating: string): string {
@@ -894,8 +895,65 @@ function GlobeComponent({
   );
 }
 
+function PollutionPlumes({ cities, spatialView }: { cities: CityMonitor[]; spatialView: boolean }) {
+  const plumes = useMemo(() => {
+    if (!spatialView || !cities.length) return [];
+    return cities
+      .filter(c => c.trashLevel > 20)
+      .slice(0, 8)
+      .map((city, i) => {
+        const intensity = Math.min(1, city.trashLevel / 100);
+        const size = 40 + intensity * 80;
+        const xPct = ((city.longitude + 180) / 360) * 100;
+        const yPct = ((90 - city.latitude) / 180) * 100;
+        return {
+          id: city.id,
+          x: xPct,
+          y: yPct,
+          size,
+          intensity,
+          depth: 10 + i * 8,
+          color: city.trashLevel > 60
+            ? `rgba(239, 68, 68, ${0.12 + intensity * 0.15})`
+            : `rgba(234, 179, 8, ${0.1 + intensity * 0.12})`,
+          pulseDelay: i * 0.4,
+          cityName: city.cityName,
+          trashLevel: city.trashLevel,
+        };
+      });
+  }, [cities, spatialView]);
+
+  if (!spatialView || plumes.length === 0) return null;
+
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none overflow-hidden"
+      style={{ transformStyle: "preserve-3d" }}
+    >
+      {plumes.map((plume) => (
+        <div
+          key={plume.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${plume.x}%`,
+            top: `${plume.y}%`,
+            width: `${plume.size}px`,
+            height: `${plume.size}px`,
+            transform: `translate(-50%, -50%) translateZ(${plume.depth}px)`,
+            background: `radial-gradient(circle, ${plume.color} 0%, transparent 70%)`,
+            animation: `spatialPulse 3s ease-in-out ${plume.pulseDelay}s infinite`,
+            transition: "all 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
+          data-testid={`plume-${plume.id}`}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default function Tracking() {
   const [selectedCity, setSelectedCity] = useState<CityMonitor | null>(null);
+  const [spatialView, setSpatialView] = useState(false);
 
   const { data: cities, isLoading: citiesLoading } = useQuery<CityMonitor[]>({
     queryKey: ["/api/cities"],
@@ -939,11 +997,26 @@ export default function Tracking() {
               <GlobeIcon className="h-3 w-3" />
               {cities?.length || 0} Cities
             </Badge>
+            {spatialView && (
+              <Badge variant="outline" className="gap-1" data-testid="badge-spatial-ready">
+                <Box className="h-3 w-3" />
+                Spatial-ready
+              </Badge>
+            )}
           </div>
           <p className="text-sm text-muted-foreground">
             Interactive 3D globe with real-time kelp &amp; trash predictions across {cities?.length || 0} coastal cities
           </p>
         </div>
+        <Button
+          variant={spatialView ? "default" : "outline"}
+          onClick={() => setSpatialView(!spatialView)}
+          className="gap-2"
+          data-testid="button-toggle-spatial"
+        >
+          <Box className="h-4 w-4" />
+          {spatialView ? "Exit Spatial" : "Spatial View"}
+        </Button>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
@@ -984,17 +1057,49 @@ export default function Tracking() {
 
       <div className="grid md:grid-cols-3 gap-6">
         <div className="md:col-span-2">
-          <Card className="overflow-visible" data-testid="section-world-map">
-            <div style={{ height: "520px", background: "#000" }} className="rounded-md overflow-hidden">
-              <GlobeComponent
-                cities={cities || []}
-                tracks={tracks || []}
-                predictions={predictions}
-                selectedCity={selectedCity}
-                onCitySelect={setSelectedCity}
-              />
-            </div>
-          </Card>
+          <div
+            style={{
+              perspective: spatialView ? "1200px" : "none",
+              transition: "perspective 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
+            }}
+          >
+            <Card className="overflow-visible" data-testid="section-world-map">
+              <div
+                className="relative rounded-md overflow-hidden"
+                style={{
+                  height: "520px",
+                  background: "#000",
+                  transform: spatialView
+                    ? "rotateX(8deg) rotateY(-3deg) scale(1.02)"
+                    : "rotateX(0deg) rotateY(0deg) scale(1)",
+                  transformStyle: "preserve-3d",
+                  transition: "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
+                  boxShadow: spatialView
+                    ? "0 25px 60px -12px rgba(0, 0, 0, 0.4), 0 0 40px -8px rgba(6, 182, 212, 0.15)"
+                    : "none",
+                }}
+                data-testid="container-spatial-globe"
+              >
+                <GlobeComponent
+                  cities={cities || []}
+                  tracks={tracks || []}
+                  predictions={predictions}
+                  selectedCity={selectedCity}
+                  onCitySelect={setSelectedCity}
+                />
+                <PollutionPlumes cities={cities || []} spatialView={spatialView} />
+                {spatialView && (
+                  <div
+                    className="absolute inset-0 pointer-events-none rounded-md"
+                    style={{
+                      background: "linear-gradient(180deg, transparent 60%, rgba(6, 182, 212, 0.05) 100%)",
+                      transform: "translateZ(2px)",
+                    }}
+                  />
+                )}
+              </div>
+            </Card>
+          </div>
         </div>
 
         <div className="space-y-4 max-h-[580px] overflow-auto">

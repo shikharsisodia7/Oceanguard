@@ -27,6 +27,7 @@ import {
   Shield,
   Gamepad2,
   Radio,
+  Heart,
 } from "lucide-react";
 
 const navItems = [
@@ -43,6 +44,7 @@ const navItems = [
   { title: "Edge AI", url: "/edge-ai", icon: Zap },
   { title: "Ocean Response", url: "/game", icon: Gamepad2 },
   { title: "Responsible AI", url: "/responsible-ai", icon: Shield },
+  { title: "Impact", url: "/impact", icon: Heart },
   { title: "Technology", url: "/technology", icon: Cpu },
 ];
 

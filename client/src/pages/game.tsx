@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { motion, AnimatePresence } from "framer-motion";
+import { VoiceBriefing } from "@/components/voice-briefing";
+import AdvancedForecast from "@/components/advanced-forecast";
 import {
   Play,
   Pause,
@@ -968,9 +970,23 @@ export default function Game() {
                       <span className="text-sm text-muted-foreground">Generating briefing...</span>
                     </div>
                   ) : (
-                    <p className="text-sm text-muted-foreground bg-muted/50 p-3 rounded leading-relaxed">{briefingText}</p>
+                    <>
+                      <p className="text-sm text-muted-foreground bg-muted/50 p-3 rounded leading-relaxed">{briefingText}</p>
+                      {briefingText && (
+                        <div className="mt-2">
+                          <VoiceBriefing text={briefingText} showAdvisory label="Play Briefing" />
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
+
+                <AdvancedForecast
+                  incidentType={selectedIncident.type}
+                  severity={selectedIncident.severity}
+                  currentSpread={selectedIncident.currentSpread}
+                  compact
+                />
 
                 {predictions.length > 0 && (
                   <div>

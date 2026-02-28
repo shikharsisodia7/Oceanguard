@@ -297,3 +297,14 @@
     transform: translateY(0);
   }
 }
+
+@keyframes spatialPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}

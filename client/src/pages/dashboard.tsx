@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { DroneScan, Alert } from "@shared/schema";
+import { TrustBadge } from "@/components/trust-badge";
 import {
   Waves,
   Leaf,
@@ -138,6 +139,7 @@ function ScanRow({ scan }: { scan: DroneScan }) {
           <Clock className="h-3 w-3" />
           {isRecent ? "Just now" : new Date(scan.scanDate).toLocaleString()}
         </div>
+        <TrustBadge entityType="scan" entityId={scan.id} entityData={scan} compact />
         <Badge variant="secondary" className="text-xs">
           {scan.status}
         </Badge>
@@ -168,6 +170,7 @@ function AlertRow({ alert }: { alert: Alert }) {
           <p className="font-medium text-foreground text-sm">{alert.type}</p>
           <Badge variant="outline" className="text-xs">{alert.severity}</Badge>
           {alert.resolved && <Badge variant="secondary" className="text-xs">Resolved</Badge>}
+          <TrustBadge entityType="alert" entityId={alert.id} entityData={alert} compact />
         </div>
         <p className="text-sm text-muted-foreground mt-1">{alert.message}</p>
         <p className="text-xs text-muted-foreground mt-1">

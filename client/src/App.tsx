@@ -21,6 +21,7 @@ import Scoreboard, { ScoreboardAdmin } from "@/pages/scoreboard";
 import ResponsibleAI from "@/pages/responsible-ai";
 import Game from "@/pages/game";
 import LiveOps from "@/pages/liveops";
+import Impact from "@/pages/impact";
 import { Chatbot } from "@/components/chatbot";
 
 function Router() {
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/responsible-ai" component={ResponsibleAI} />
       <Route path="/game" component={Game} />
       <Route path="/liveops" component={LiveOps} />
+      <Route path="/impact" component={Impact} />
       <Route component={NotFound} />
     </Switch>
   );

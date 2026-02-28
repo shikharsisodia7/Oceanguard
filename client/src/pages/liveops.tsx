@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { motion, AnimatePresence } from "framer-motion";
+import { VoiceBriefing } from "@/components/voice-briefing";
+import AdvancedForecast from "@/components/advanced-forecast";
 import {
   Radio,
   Zap,
@@ -39,6 +41,9 @@ import {
   Crown,
   Sparkles,
 } from "lucide-react";
+import { ImpactStoryCard } from "@/components/impact-card";
+import { CommunityPulse } from "@/components/community-pulse";
+import { TrustBadge } from "@/components/trust-badge";
 
 type IncidentType =
   | "oil_sheen"
@@ -166,7 +171,7 @@ export default function LiveOps() {
   const [incidentsHandled, setIncidentsHandled] = useState(0);
   const [perfectMatches, setPerfectMatches] = useState(0);
   const [showOutcome, setShowOutcome] = useState(false);
-  const [lastOutcome, setLastOutcome] = useState<{ success: boolean; score: number; impact: ImpactStats; accuracy: boolean } | null>(null);
+  const [lastOutcome, setLastOutcome] = useState<{ success: boolean; score: number; impact: ImpactStats; accuracy: boolean; incidentType?: IncidentType; zone?: string; severity?: number } | null>(null);
   const [demoMode, setDemoMode] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [audioPlaying, setAudioPlaying] = useState(false);
@@ -421,7 +426,7 @@ export default function LiveOps() {
 
     setIncidents(prev => prev.map(i => i.id === claimedIncident.id ? { ...i, resolved: true } : i));
 
-    setLastOutcome({ success: isAccurate, score: finalScore, impact, accuracy: isPerfect });
+    setLastOutcome({ success: isAccurate, score: finalScore, impact, accuracy: isPerfect, incidentType: claimedIncident.type, zone: claimedIncident.zone, severity: claimedIncident.severity });
     setShowOutcome(true);
     setShowImpact(true);
 
@@ -436,7 +441,7 @@ export default function LiveOps() {
       setBriefing(null);
       setSelectedTools([]);
       setResolveStep(0);
-    }, 3500);
+    }, 8000);
   }, [claimedIncident, selectedTools, resolveTimer, streakMultiplier, voiceEnabled, playVoiceAlert]);
 
   const handleTimeout = useCallback(() => {
@@ -565,6 +570,7 @@ export default function LiveOps() {
                             <div className="flex items-center gap-1.5 mb-0.5">
                               <p className="text-xs font-semibold text-foreground truncate">{config.label}</p>
                               {inc.isCyber && <Badge variant="outline" className="text-[9px] px-1 py-0 text-red-500 border-red-500/40">CYBER</Badge>}
+                              <TrustBadge entityType="incident" entityId={inc.id} entityData={inc} compact />
                             </div>
                             <p className="text-[11px] text-muted-foreground">{inc.zone} — Severity {inc.severity}/10</p>
                             <div className="flex items-center gap-2 mt-1.5">
@@ -610,6 +616,10 @@ export default function LiveOps() {
                   <p className="text-sm text-muted-foreground">All clear. Monitoring...</p>
                 </div>
               )}
+            </div>
+
+            <div className="mt-3">
+              <CommunityPulse incidents={incidents} />
             </div>
           </div>
         </div>
@@ -776,6 +786,9 @@ export default function LiveOps() {
                 ) : briefing ? (
                   <div className="space-y-2">
                     <p className="text-xs text-muted-foreground leading-relaxed bg-muted/50 p-2 rounded">{briefing.briefing}</p>
+                    <div className="mt-1.5">
+                      <VoiceBriefing text={briefing.briefing} showAdvisory compact={false} label="Play Briefing" />
+                    </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div className="p-2 rounded bg-muted/50">
                         <p className="text-[9px] font-semibold text-muted-foreground uppercase mb-0.5">Strategy</p>
@@ -792,6 +805,12 @@ export default function LiveOps() {
                   </div>
                 ) : null}
               </Card>
+
+              <AdvancedForecast
+                incidentType={claimedIncident.type}
+                severity={claimedIncident.severity}
+                compact
+              />
 
               <Card className="p-3">
                 <div className="flex items-center justify-between mb-2">
@@ -886,7 +905,7 @@ export default function LiveOps() {
                 exit={{ opacity: 0, scale: 0.8 }}
                 className="absolute inset-0 flex items-center justify-center bg-black/40 z-50"
               >
-                <Card className={`p-6 w-80 text-center ${lastOutcome.success ? "border-green-500/50" : "border-red-500/50"}`}>
+                <Card className={`p-6 w-96 text-center max-h-[90vh] overflow-y-auto ${lastOutcome.success ? "border-green-500/50" : "border-red-500/50"}`}>
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
@@ -951,6 +970,26 @@ export default function LiveOps() {
                           <p className="text-[10px] text-muted-foreground">Plastic (kg)</p>
                           <p className="text-sm font-bold text-amber-500">{lastOutcome.impact.plasticRemoved}</p>
                         </div>
+                      </motion.div>
+
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.7 }}
+                        className="mt-3"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ImpactStoryCard
+                          incidentType={lastOutcome.incidentType ? INCIDENT_TYPES[lastOutcome.incidentType].label : "Incident"}
+                          location={lastOutcome.zone || "Unknown"}
+                          healthBefore={Math.max(20, 85 - (lastOutcome.severity || 5) * 7)}
+                          healthAfter={Math.min(98, 85 + Math.floor(lastOutcome.score / 50))}
+                          wasteRemoved={lastOutcome.impact.plasticRemoved}
+                          wildlifeSaved={lastOutcome.impact.wildlifeSaved}
+                          carbonOffset={lastOutcome.impact.carbonOffset}
+                          score={lastOutcome.score}
+                          isPerfect={lastOutcome.accuracy}
+                        />
                       </motion.div>
                     </>
                   )}

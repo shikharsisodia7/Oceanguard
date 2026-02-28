@@ -4,10 +4,26 @@ import { db } from "./db";
 import { droneScans, alerts } from "@shared/schema";
 import { desc } from "drizzle-orm";
 
+const groqApiKey = process.env.GROQ_API_KEY;
+const useGroq = !!groqApiKey;
+
+const groq = groqApiKey
+  ? new OpenAI({
+      apiKey: groqApiKey,
+      baseURL: "https://api.groq.com/openai/v1",
+    })
+  : null;
+
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
 });
+
+if (useGroq) {
+  console.log("Groq API configured - using Groq (Llama) as primary AI with OpenAI fallback");
+} else {
+  console.log("Groq API not configured - using OpenAI as primary AI");
+}
 
 async function getLiveDataContext(): Promise<string> {
   const recentScans = await db.select().from(droneScans).orderBy(desc(droneScans.scanDate)).limit(10);
@@ -100,12 +116,35 @@ export function registerChatbotRoutes(app: Express): void {
       res.setHeader("Cache-Control", "no-cache");
       res.setHeader("Connection", "keep-alive");
 
-      const stream = await openai.chat.completions.create({
-        model: "gpt-5-mini",
-        messages: chatMessages,
-        stream: true,
-        max_completion_tokens: 8192,
-      });
+      let provider = "openai";
+      let stream;
+
+      if (groq) {
+        try {
+          stream = await groq.chat.completions.create({
+            model: "llama-3.3-70b-versatile",
+            messages: chatMessages,
+            stream: true,
+            max_tokens: 8192,
+          });
+          provider = "groq";
+        } catch (groqError) {
+          console.error("Groq error, falling back to OpenAI:", groqError);
+          stream = null;
+        }
+      }
+
+      if (!stream) {
+        stream = await openai.chat.completions.create({
+          model: "gpt-5-mini",
+          messages: chatMessages,
+          stream: true,
+          max_completion_tokens: 8192,
+        });
+        provider = "openai";
+      }
+
+      res.write(`data: ${JSON.stringify({ provider })}\n\n`);
 
       for await (const chunk of stream) {
         const content = chunk.choices[0]?.delta?.content || "";

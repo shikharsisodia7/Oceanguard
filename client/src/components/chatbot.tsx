@@ -23,6 +23,7 @@ export function Chatbot() {
   ]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
+  const [aiProvider, setAiProvider] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -81,6 +82,9 @@ export function Chatbot() {
           if (!line.startsWith("data: ")) continue;
           try {
             const event = JSON.parse(line.slice(6));
+            if (event.provider) {
+              setAiProvider(event.provider);
+            }
             if (event.content) {
               fullContent += event.content;
               setMessages(prev => {
@@ -143,7 +147,9 @@ export function Chatbot() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-sm text-foreground">GreenBot</h3>
-                    <p className="text-xs text-muted-foreground">AI Sustainability Assistant</p>
+                    <p className="text-xs text-muted-foreground">
+                      {aiProvider === "groq" ? "Powered by Groq (Llama)" : "AI Sustainability Assistant"}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1">

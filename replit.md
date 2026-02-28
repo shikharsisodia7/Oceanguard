@@ -10,6 +10,8 @@ AI-powered drone ocean health monitoring platform. Features real-time dashboard 
 - Added Responsible AI to sidebar navigation and App.tsx routing
 - Updated footer messaging to "AI for Social Good"
 - Prize targets: Best Future Unicorn ($1000), Best Use of Responsible AI ($750), Best Project Built with ElevenLabs
+- Integrated Groq API (Llama 3.3 70B) as primary fast AI provider for chatbot with OpenAI fallback
+- Added Groq to Technology page H4H Sponsors tab
 
 ## Recent Changes
 - 2026-02-15: Enhanced 3D globe with topographic texture switching (grayscale heightmap + material tinting), animated ocean current flows (14 pathsData with dash animation using hemisphere-based Coriolis patterns), pulsing kelp forest ring overlays (ringsData), ecosystem info markers (labelsData: Marine Protected Area, Coral Reef, Shipping Corridor, Research Station), toggleable layer controls, contextual info panels with educational content, seeded RNG for deterministic generation

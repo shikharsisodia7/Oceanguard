@@ -193,6 +193,14 @@ export default function Technology() {
               </div>
             </Card>
             <Card className="p-5">
+              <h3 className="font-semibold text-foreground mb-4">Groq - Ultra-Fast AI Inference</h3>
+              <div className="space-y-0.5">
+                <TechStackItem icon={Brain} name="Llama 3.3 70B" description="Meta's latest open-source LLM running on Groq's LPU hardware for near-instant chatbot responses" />
+                <TechStackItem icon={Brain} name="Sub-Second Latency" description="Groq's Language Processing Units deliver 10x faster inference than GPU-based alternatives" />
+                <TechStackItem icon={Brain} name="OpenAI Fallback" description="Automatic failover to OpenAI GPT when Groq is unavailable, ensuring 100% uptime" />
+              </div>
+            </Card>
+            <Card className="p-5">
               <h3 className="font-semibold text-foreground mb-4">CrowdStrike - Security</h3>
               <div className="space-y-0.5">
                 <TechStackItem icon={Shield} name="API Security" description="AI-enabled threat detection protecting environmental data endpoints from unauthorized access" />

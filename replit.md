@@ -14,6 +14,7 @@ AI-powered drone ocean health monitoring platform. Features real-time dashboard 
 - Added Groq to Technology page H4H Sponsors tab
 
 ## Recent Changes
+- 2026-02-28: Built interactive Ocean Response game (/game) - real-time pollution response game on California coast with SVG map, 8 clickable zones, resource management, AI mission briefings (Groq), prediction curves, combo system, story mode (7 missions), endless mode, upgrades between rounds
 - 2026-02-15: Enhanced 3D globe with topographic texture switching (grayscale heightmap + material tinting), animated ocean current flows (14 pathsData with dash animation using hemisphere-based Coriolis patterns), pulsing kelp forest ring overlays (ringsData), ecosystem info markers (labelsData: Marine Protected Area, Coral Reef, Shipping Corridor, Research Station), toggleable layer controls, contextual info panels with educational content, seeded RNG for deterministic generation
 - 2026-02-15: Rewrote robocaller as initial outreach call (not verification): greeting explains who OceanGuard is, what cleanup is proposed, and when; AI asks follow-up questions about access, permits, timing, conditions, safety before concluding
 - 2026-02-15: Added topic tracking (access/permits/timing/conditions/safety) with minimum 3 turns and 2 topics required before AI can conclude a call outcome
@@ -86,6 +87,7 @@ AI-powered drone ocean health monitoring platform. Features real-time dashboard 
 10. `/scoreboard` - School Scoreboard with leaderboard, filters, school profiles, admin review
 11. `/scoreboard/admin` - Admin review interface for pending school actions
 12. `/responsible-ai` - Responsible AI transparency dashboard with principles, model audits, social impact, decision pipeline
+13. `/game` - Interactive Ocean Response game with SVG California coast map, incident response, AI briefings, resource management, story/endless modes
 
 ## Key Components
 - `client/src/components/chatbot.tsx` - Floating AI chatbot (GreenBot)

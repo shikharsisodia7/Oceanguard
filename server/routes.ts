@@ -9,6 +9,7 @@ import { getMongoStats, syncToMongo } from "./mongodb";
 import { setupTwilioBridge, subscribeToTranscript, getActiveCallTranscript, processUserSpeech, getAudioBuffer, hasValidAudio, getGreetingText, getResponseText, cleanupConversation } from "./twilio-bridge";
 import twilio from "twilio";
 import { analyzeOceanData, isSnowflakeConfigured, snowflakeCortexComplete } from "./snowflake";
+import { registerGameRoutes } from "./game";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
@@ -966,6 +967,8 @@ Make the jobs realistic: include relevant certifications like PADI, FAA Part 107
       res.status(500).json({ message: err.message });
     }
   });
+
+  registerGameRoutes(app);
 
   return httpServer;
 }

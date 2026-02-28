@@ -25,6 +25,7 @@ import {
   Zap,
   Fish,
   Shield,
+  Gamepad2,
 } from "lucide-react";
 
 const navItems = [
@@ -38,6 +39,7 @@ const navItems = [
   { title: "Food Chain", url: "/food-chain", icon: Fish },
   { title: "Scoreboard", url: "/scoreboard", icon: Trophy },
   { title: "Edge AI", url: "/edge-ai", icon: Zap },
+  { title: "Ocean Response", url: "/game", icon: Gamepad2 },
   { title: "Responsible AI", url: "/responsible-ai", icon: Shield },
   { title: "Technology", url: "/technology", icon: Cpu },
 ];

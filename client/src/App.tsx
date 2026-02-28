@@ -19,6 +19,7 @@ import ExecuTorchPage from "@/pages/executorch";
 import FoodChain from "@/pages/food-chain";
 import Scoreboard, { ScoreboardAdmin } from "@/pages/scoreboard";
 import ResponsibleAI from "@/pages/responsible-ai";
+import Game from "@/pages/game";
 import { Chatbot } from "@/components/chatbot";
 
 function Router() {
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/edge-ai" component={ExecuTorchPage} />
       <Route path="/food-chain" component={FoodChain} />
       <Route path="/responsible-ai" component={ResponsibleAI} />
+      <Route path="/game" component={Game} />
       <Route component={NotFound} />
     </Switch>
   );

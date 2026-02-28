@@ -3,6 +3,14 @@
 ## Overview
 AI-powered drone ocean health monitoring platform. Features real-time dashboard with live data from simulated drone scans, Gemini-powered AI reports, blockchain carbon credit tracking, comprehensive analytics, voice narration, an AI sustainability chatbot (GreenBot), interactive 3D globe for global kelp/trash tracking with movement predictions, and a comprehensive cleanup dashboard with Solana-powered donations and external data integration.
 
+## Hack for Humanity 2026 (H4H) Tailoring
+- Added Responsible AI page (/responsible-ai) with ethical AI principles, model audit trail, social impact metrics, and AI decision pipeline
+- Updated landing page: "AI for Social Good" badge, social impact stats (20 cities, 8 schools), sponsor showcase (ElevenLabs, AMD, Gemini, Responsible AI), startup vision section with Future Unicorn framing
+- Updated Technology page: Added "H4H Sponsors" tab with ElevenLabs Voice AI, AMD Developer Cloud, CrowdStrike Security, and WebSpatial AR/VR sections
+- Added Responsible AI to sidebar navigation and App.tsx routing
+- Updated footer messaging to "AI for Social Good"
+- Prize targets: Best Future Unicorn ($1000), Best Use of Responsible AI ($750), Best Project Built with ElevenLabs
+
 ## Recent Changes
 - 2026-02-15: Enhanced 3D globe with topographic texture switching (grayscale heightmap + material tinting), animated ocean current flows (14 pathsData with dash animation using hemisphere-based Coriolis patterns), pulsing kelp forest ring overlays (ringsData), ecosystem info markers (labelsData: Marine Protected Area, Coral Reef, Shipping Corridor, Research Station), toggleable layer controls, contextual info panels with educational content, seeded RNG for deterministic generation
 - 2026-02-15: Rewrote robocaller as initial outreach call (not verification): greeting explains who OceanGuard is, what cleanup is proposed, and when; AI asks follow-up questions about access, permits, timing, conditions, safety before concluding
@@ -75,6 +83,7 @@ AI-powered drone ocean health monitoring platform. Features real-time dashboard 
 9. `/technology` - Hardware, software, AI/ML, and integrations tech stack
 10. `/scoreboard` - School Scoreboard with leaderboard, filters, school profiles, admin review
 11. `/scoreboard/admin` - Admin review interface for pending school actions
+12. `/responsible-ai` - Responsible AI transparency dashboard with principles, model audits, social impact, decision pipeline
 
 ## Key Components
 - `client/src/components/chatbot.tsx` - Floating AI chatbot (GreenBot)

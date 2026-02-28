@@ -20,6 +20,9 @@ import {
   Zap,
   Brain,
   Coins,
+  Mic,
+  Cpu,
+  Heart,
 } from "lucide-react";
 
 const fadeIn = {
@@ -81,23 +84,23 @@ export default function Landing() {
             className="max-w-3xl"
           >
             <Badge variant="outline" className="mb-6 border-white/30 text-white/90 bg-white/10 backdrop-blur-sm no-default-hover-elevate no-default-active-elevate">
-              AI-Powered Ocean Intelligence
+              AI for Social Good
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
               Protect Marine{" "}
               <span className="text-primary">Ecosystems</span>{" "}
               With Real-Time Data
             </h1>
-            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl leading-relaxed">Helping our planet recover from climate change through live scan data, planned cleanups, & community engagement. </p>
+            <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl leading-relaxed">An AI-powered platform that self-plans ocean cleanups, mobilizes communities, and tracks environmental impact -- turning data into action for the planet.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/dashboard">
                 <Button data-testid="button-view-dashboard" className="gap-2">
                   Live Dashboard <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/reports">
-                <Button data-testid="button-ai-reports" variant="outline" className="gap-2 backdrop-blur-sm">
-                  AI Reports <Brain className="h-4 w-4" />
+              <Link href="/responsible-ai">
+                <Button data-testid="button-responsible-ai" variant="outline" className="gap-2 backdrop-blur-sm">
+                  Responsible AI <Shield className="h-4 w-4" />
                 </Button>
               </Link>
             </div>
@@ -114,16 +117,16 @@ export default function Landing() {
             className="grid grid-cols-2 md:grid-cols-4 gap-6"
           >
             <motion.div variants={fadeIn}>
-              <StatCard icon={Scan} value="500+" label="Scans Completed" />
+              <StatCard icon={Globe} value="20" label="Cities Monitored" />
             </motion.div>
             <motion.div variants={fadeIn}>
-              <StatCard icon={Globe} value="12" label="Coastal Zones" />
+              <StatCard icon={Scan} value="500+" label="AI Scans Processed" />
             </motion.div>
             <motion.div variants={fadeIn}>
               <StatCard icon={Droplets} value="98%" label="Detection Accuracy" />
             </motion.div>
             <motion.div variants={fadeIn}>
-              <StatCard icon={Leaf} value="3x" label="Faster Than Manual" />
+              <StatCard icon={Leaf} value="8" label="Schools Engaged" />
             </motion.div>
           </motion.div>
         </div>
@@ -276,20 +279,131 @@ export default function Landing() {
                 municipalities, and environmental agencies protecting marine ecosystems worldwide.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Badge>Climate Action</Badge>
-                <Badge variant="secondary">AI Intelligence</Badge>
-                <Badge variant="secondary">Real-Time Data</Badge>
-                <Badge variant="secondary">Carbon Tracking</Badge>
+                <Badge>Social Good</Badge>
+                <Badge variant="secondary">Responsible AI</Badge>
+                <Badge variant="secondary">Community Impact</Badge>
+                <Badge variant="secondary">Climate Action</Badge>
                 <Badge variant="secondary">Open Platform</Badge>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
+      <section className="py-20 bg-card/50">
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl font-bold text-foreground mb-3">Powered By Industry Leaders</h2>
+            <p className="text-muted-foreground max-w-lg mx-auto">
+              Built with cutting-edge AI, voice, and cloud technologies from leading sponsors.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {[
+              {
+                icon: Mic,
+                name: "ElevenLabs",
+                desc: "AI voice synthesis powers our outreach calling system and dashboard narration with natural, human-quality speech.",
+              },
+              {
+                icon: Cpu,
+                name: "AMD",
+                desc: "High-performance compute infrastructure via AMD Developer Cloud for AI model training and real-time inference workloads.",
+              },
+              {
+                icon: Brain,
+                name: "Gemini AI",
+                desc: "Google's multimodal AI generates comprehensive environmental impact reports from complex sensor and imagery data.",
+              },
+              {
+                icon: Shield,
+                name: "Responsible AI",
+                desc: "Every AI model is audited for bias, includes human-in-the-loop oversight, and provides transparent decision reasoning.",
+              },
+            ].map((sponsor, i) => (
+              <motion.div key={i} variants={fadeIn}>
+                <Card className="p-5 text-center h-full" data-testid={`card-sponsor-${sponsor.name.toLowerCase().replace(/\s+/g, "-")}`}>
+                  <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                    <sponsor.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-foreground text-sm mb-1">{sponsor.name}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{sponsor.desc}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <Badge className="mb-3">Startup Vision</Badge>
+            <h2 className="text-3xl font-bold text-foreground mb-3">The Future Unicorn for Ocean Health</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              OceanGuard is more than a hackathon project. It is a scalable platform designed to become the
+              global standard for AI-driven ocean conservation and community mobilization.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Globe,
+                title: "Scale to Every Coastline",
+                desc: "Currently monitoring 20 cities across 6 continents. Architecture supports unlimited expansion with real-time data feeds and edge AI processing.",
+              },
+              {
+                icon: Coins,
+                title: "Sustainable Revenue Model",
+                desc: "SaaS licensing for municipalities, research grants for universities, and blockchain-verified carbon credits create multiple revenue streams.",
+              },
+              {
+                icon: Heart,
+                title: "Community-First Approach",
+                desc: "School scoreboard gamifies conservation. Volunteer job boards connect communities. Near-zero fee donations maximize every dollar for impact.",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <Card className="p-6 h-full" data-testid={`card-vision-${item.title.toLowerCase().replace(/\s+/g, "-")}`}>
+                  <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mb-4">
+                    <item.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 border-t border-border">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <p className="text-sm text-muted-foreground">
-            OceanGuard &mdash; AI-Powered Ocean Health Intelligence
+            OceanGuard &mdash; AI for Social Good &middot; Hack for Humanity 2026
           </p>
         </div>
       </section>

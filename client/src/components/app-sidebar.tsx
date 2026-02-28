@@ -24,6 +24,7 @@ import {
   Trophy,
   Zap,
   Fish,
+  Shield,
 } from "lucide-react";
 
 const navItems = [
@@ -37,6 +38,7 @@ const navItems = [
   { title: "Food Chain", url: "/food-chain", icon: Fish },
   { title: "Scoreboard", url: "/scoreboard", icon: Trophy },
   { title: "Edge AI", url: "/edge-ai", icon: Zap },
+  { title: "Responsible AI", url: "/responsible-ai", icon: Shield },
   { title: "Technology", url: "/technology", icon: Cpu },
 ];
 
@@ -81,7 +83,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="p-4">
-        <p className="text-xs text-muted-foreground">v1.0 &middot; Real-time Ocean Intelligence</p>
+        <p className="text-xs text-muted-foreground">v1.0 &middot; AI for Social Good</p>
       </SidebarFooter>
     </Sidebar>
   );

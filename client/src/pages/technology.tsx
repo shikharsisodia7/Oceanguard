@@ -42,7 +42,7 @@ export default function Technology() {
       <div>
         <h1 className="text-2xl font-bold text-foreground mb-1" data-testid="text-tech-title">Technology Stack</h1>
         <p className="text-sm text-muted-foreground">
-          The hardware, software, and AI systems powering our ocean monitoring platform.
+          The hardware, software, AI systems, and sponsor integrations powering our ocean monitoring platform.
         </p>
       </div>
 
@@ -87,6 +87,7 @@ export default function Technology() {
           <TabsTrigger value="software" data-testid="tab-software">Software</TabsTrigger>
           <TabsTrigger value="ai" data-testid="tab-ai">AI / ML</TabsTrigger>
           <TabsTrigger value="integrations" data-testid="tab-integrations">Integrations</TabsTrigger>
+          <TabsTrigger value="sponsors" data-testid="tab-sponsors">H4H Sponsors</TabsTrigger>
         </TabsList>
 
         <TabsContent value="hardware">
@@ -168,6 +169,43 @@ export default function Technology() {
                 <TechStackItem icon={Coins} name="Blockchain Verification" description="On-chain carbon credit tracking with transparent environmental impact audit trail" />
                 <TechStackItem icon={Brain} name="AI Advisory Engine" description="Sustainability guidance powered by multi-model AI with live data context" />
                 <TechStackItem icon={Wifi} name="Public API" description="RESTful API endpoints for third-party access to ocean health data" />
+              </div>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="sponsors">
+          <div className="grid md:grid-cols-2 gap-4">
+            <Card className="p-5">
+              <h3 className="font-semibold text-foreground mb-4">ElevenLabs - Voice AI</h3>
+              <div className="space-y-0.5">
+                <TechStackItem icon={Mic} name="AI Voice Synthesis" description="Natural, human-quality text-to-speech using eleven_flash_v2_5 model for outreach calls" />
+                <TechStackItem icon={Mic} name="Dashboard Narration" description="Real-time voice summaries of ocean health metrics with instant audio generation" />
+                <TechStackItem icon={Shield} name="Ethical Voice Use" description="All AI calls clearly identify as AI-powered at start; consent-based conversation flow" />
+              </div>
+            </Card>
+            <Card className="p-5">
+              <h3 className="font-semibold text-foreground mb-4">AMD - High Performance Compute</h3>
+              <div className="space-y-0.5">
+                <TechStackItem icon={Cpu} name="AMD Developer Cloud" description="AMD Instinct GPU access for AI model training, inference benchmarking, and optimization" />
+                <TechStackItem icon={Cpu} name="Ryzen AI Acceleration" description="Local AI acceleration for edge deployment of environmental detection models" />
+                <TechStackItem icon={Cpu} name="Data Center Infrastructure" description="Enterprise-grade AMD EPYC processors powering backend analytics and real-time processing" />
+              </div>
+            </Card>
+            <Card className="p-5">
+              <h3 className="font-semibold text-foreground mb-4">CrowdStrike - Security</h3>
+              <div className="space-y-0.5">
+                <TechStackItem icon={Shield} name="API Security" description="AI-enabled threat detection protecting environmental data endpoints from unauthorized access" />
+                <TechStackItem icon={Shield} name="Data Integrity" description="Endpoint security ensuring sensor data and AI model outputs are tamper-proof" />
+                <TechStackItem icon={Shield} name="Audit Logging" description="Comprehensive security event logging for regulatory compliance and data governance" />
+              </div>
+            </Card>
+            <Card className="p-5">
+              <h3 className="font-semibold text-foreground mb-4">WebSpatial - AR/VR Ready</h3>
+              <div className="space-y-0.5">
+                <TechStackItem icon={Layers} name="Spatial Web Architecture" description="React-based component structure compatible with WebSpatial SDK for VisionOS deployment" />
+                <TechStackItem icon={Layers} name="3D Globe Visualization" description="Interactive Three.js globe with real-time data layers, ready for spatial computing extension" />
+                <TechStackItem icon={Layers} name="Immersive Data Exploration" description="Dashboard and tracking views designed for transition to AR/VR spatial interfaces" />
               </div>
             </Card>
           </div>

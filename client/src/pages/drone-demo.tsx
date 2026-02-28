@@ -742,6 +742,8 @@ export default function DroneDemo() {
               </linearGradient>
             </defs>
 
+            <rect x="0" y="0" width="380" height="480" fill="transparent" />
+
             <path
               d="M 80,20 C 100,40 130,50 140,80 C 150,100 160,90 170,110 C 175,120 190,125 210,130 C 230,135 260,140 270,155 C 280,165 260,175 250,180 C 235,190 200,200 160,200 C 140,210 130,230 125,250 C 120,270 115,290 120,320 C 130,340 145,350 155,370 C 165,390 180,400 195,420 C 200,430 195,450 185,460 L 80,460 L 60,400 L 50,300 L 55,200 L 60,100 Z"
               fill="url(#droneCoastGrad)"
@@ -764,13 +766,14 @@ export default function DroneDemo() {
                 className="cursor-pointer"
                 data-testid={`drone-zone-${zone.id}`}
               >
-                <circle cx={zone.x} cy={zone.y} r={selectedZone === zone.id ? 16 : 10}
-                  fill={selectedZone === zone.id ? "rgba(6, 182, 212, 0.2)" : "rgba(6, 182, 212, 0.08)"}
-                  stroke={selectedZone === zone.id ? "#06b6d4" : "#06b6d433"}
-                  strokeWidth={selectedZone === zone.id ? 2 : 1}
+                <circle cx={zone.x} cy={zone.y} r={20} fill="transparent" />
+                <circle cx={zone.x} cy={zone.y} r={selectedZone === zone.id ? 16 : 12}
+                  fill={selectedZone === zone.id ? "rgba(6, 182, 212, 0.25)" : "rgba(6, 182, 212, 0.1)"}
+                  stroke={selectedZone === zone.id ? "#06b6d4" : "#06b6d466"}
+                  strokeWidth={selectedZone === zone.id ? 2 : 1.5}
                 />
-                <circle cx={zone.x} cy={zone.y} r={3} fill="#06b6d4" />
-                <text x={zone.x} y={zone.y - 14} textAnchor="middle" fill="white" fontSize="8" fontFamily="monospace">{zone.name}</text>
+                <circle cx={zone.x} cy={zone.y} r={4} fill="#06b6d4" />
+                <text x={zone.x} y={zone.y - 16} textAnchor="middle" fill="white" fontSize="9" fontFamily="monospace" fontWeight="bold">{zone.name}</text>
               </g>
             ))}
 

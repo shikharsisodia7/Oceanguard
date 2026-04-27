@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ne03T6o8C-PZCV9RfSooF"
+uri = "file://exports/OceanGuard_Pitch_Deck.md"
+type = "text"
+title = "OceanGuard Pitch Deck"

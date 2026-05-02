@@ -2,6 +2,7 @@ import type { Express, Request, Response } from "express";
 import { db } from "./db";
 import { droneScans, alerts, cityMonitors, kelpTrashTracks, cleanupOperations } from "@shared/schema";
 import { desc, gte } from "drizzle-orm";
+import { aiRateLimit, requireApiKey } from "./rateLimiter";
 
 const GEMINI_API_KEY = process.env.AI_INTEGRATIONS_GEMINI_API_KEY;
 const GEMINI_BASE_URL = process.env.AI_INTEGRATIONS_GEMINI_BASE_URL;
@@ -153,7 +154,7 @@ Be thorough and use the actual numbers from the dataset.`,
 };
 
 export function registerReportRoutes(app: Express): void {
-  app.post("/api/reports/generate", async (req: Request, res: Response) => {
+  app.post("/api/reports/generate", requireApiKey, aiRateLimit, async (req: Request, res: Response) => {
     try {
       const { type, customPrompt } = req.body;
 

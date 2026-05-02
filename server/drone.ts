@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import type { Express, Request, Response } from "express";
 import { textToSpeechBuffer } from "./elevenlabs";
+import { aiRateLimit, voiceRateLimit, requireApiKey } from "./rateLimiter";
 
 const groqApiKey = process.env.GROQ_API_KEY;
 
@@ -91,7 +92,7 @@ Keep the tone professional and technical, like a real drone operations report. D
 }
 
 export function registerDroneRoutes(app: Express): void {
-  app.post("/api/drone/report", async (req: Request, res: Response) => {
+  app.post("/api/drone/report", requireApiKey, aiRateLimit, async (req: Request, res: Response) => {
     try {
       const { zone, detectionsCount, detectionTypes, topDetections, routeLength, duration, scanCoverage, batteryUsed } = req.body;
 
@@ -127,7 +128,7 @@ export function registerDroneRoutes(app: Express): void {
     }
   });
 
-  app.post("/api/drone/voice-report", async (req: Request, res: Response) => {
+  app.post("/api/drone/voice-report", requireApiKey, voiceRateLimit, async (req: Request, res: Response) => {
     try {
       const { text } = req.body;
 

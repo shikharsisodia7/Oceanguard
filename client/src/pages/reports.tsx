@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getApiKeyHeaders } from "@/lib/apiKey";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,7 +38,7 @@ export default function Reports() {
     try {
       const response = await fetch("/api/reports/generate", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getApiKeyHeaders()) },
         body: JSON.stringify({ type, customPrompt: customPrompt || undefined }),
       });
 

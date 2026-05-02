@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { getApiKeyHeaders } from "@/lib/apiKey";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -334,9 +335,9 @@ export default function DroneDemo() {
         addLog("Mission complete. Generating report...");
 
         setReportLoading(true);
-        fetch("/api/drone/report", {
+        getApiKeyHeaders().then(apiHeaders => fetch("/api/drone/report", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...apiHeaders },
           body: JSON.stringify({
             zone: zoneName,
             duration,
@@ -360,7 +361,7 @@ export default function DroneDemo() {
           .catch(() => {
             setAiReportText("Mission completed successfully. Full AI analysis unavailable at this time.");
           })
-          .finally(() => setReportLoading(false));
+          .finally(() => setReportLoading(false)));
       }
     };
     requestAnimationFrame(returnAnim);
@@ -508,7 +509,7 @@ export default function DroneDemo() {
     try {
       const resp = await fetch("/api/drone/voice-report", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getApiKeyHeaders()) },
         body: JSON.stringify({ text: aiReportText.slice(0, 400) }),
       });
       if (resp.ok) {

@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from "react";
+import { getApiKeyHeaders } from "@/lib/apiKey";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Volume2, VolumeX, Mic } from "lucide-react";
@@ -88,7 +89,7 @@ export function VoiceBriefing({ text, label, showAdvisory = false, compact = fal
     try {
       const resp = await fetch("/api/voice/briefing", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getApiKeyHeaders()) },
         body: JSON.stringify({ text, mode }),
       });
 

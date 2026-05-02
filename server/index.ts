@@ -6,8 +6,10 @@ import { startRealtimeEngine, startGlobalTrackingEngine } from "./realtime";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { connectMongo, runInitialSync } from "./mongodb";
+import { authRouter } from "./auth";
 
 const app = express();
+app.set("trust proxy", 1);
 const httpServer = createServer(app);
 
 declare module "http" {
@@ -25,6 +27,7 @@ app.use(
 );
 
 app.use(express.urlencoded({ extended: false }));
+app.use("/api/auth", authRouter);
 
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {

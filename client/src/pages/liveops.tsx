@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { getApiKeyHeaders } from "@/lib/apiKey";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -311,7 +312,7 @@ export default function LiveOps() {
     try {
       const resp = await fetch("/api/liveops/briefing", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getApiKeyHeaders()) },
         body: JSON.stringify({
           incidentType: incident.type,
           zone: incident.zone,
@@ -341,7 +342,7 @@ export default function LiveOps() {
     try {
       const resp = await fetch("/api/liveops/voice-alert", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getApiKeyHeaders()) },
         body: JSON.stringify({ text }),
       });
       if (resp.ok) {

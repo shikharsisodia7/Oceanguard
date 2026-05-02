@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { getApiKeyHeaders } from "@/lib/apiKey";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -224,7 +225,7 @@ function useVoiceNarration() {
     try {
       const res = await fetch("/api/tts", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await getApiKeyHeaders()) },
         body: JSON.stringify({ text }),
       });
       if (!res.ok) throw new Error("TTS failed");

@@ -18,6 +18,7 @@ import { registerForecastRoutes } from "./forecast";
 import { registerDroneRoutes } from "./drone";
 import { registerSeedanceRoutes } from "./seedance";
 import OpenAI from "openai";
+import { aiRateLimit, voiceRateLimit, requireApiKey } from "./rateLimiter";
 
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
@@ -33,6 +34,7 @@ export async function registerRoutes(
   registerForecastRoutes(app);
   registerDroneRoutes(app);
   registerSeedanceRoutes(app);
+
   app.get("/api/scans", async (req, res) => {
     const since = req.query.since ? new Date(req.query.since as string) : undefined;
     const limit = req.query.limit ? Math.min(parseInt(req.query.limit as string, 10) || 0, 500) : undefined;
@@ -491,7 +493,7 @@ export async function registerRoutes(
     res.json({ configured: isSnowflakeConfigured() });
   });
 
-  app.post("/api/snowflake/analyze", async (req, res) => {
+  app.post("/api/snowflake/analyze", requireApiKey, aiRateLimit, async (req, res) => {
     try {
       if (!isSnowflakeConfigured()) {
         return res.status(503).json({ message: "Snowflake credentials not configured" });
@@ -507,7 +509,7 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/snowflake/query", async (req, res) => {
+  app.post("/api/snowflake/query", requireApiKey, aiRateLimit, async (req, res) => {
     try {
       if (!isSnowflakeConfigured()) {
         return res.status(503).json({ message: "Snowflake credentials not configured" });
@@ -709,7 +711,7 @@ Provide a thorough, data-driven response referencing specific values from the mo
     res.json({ city: city.cityName, forecast });
   });
 
-  app.post("/api/tts", async (req, res) => {
+  app.post("/api/tts", requireApiKey, voiceRateLimit, async (req, res) => {
     try {
       const { text } = req.body;
       if (!text || typeof text !== "string") {
@@ -988,7 +990,7 @@ Provide a thorough, data-driven response referencing specific values from the mo
     }
   });
 
-  app.post("/api/cleanup-jobs/generate/:cleanupId", async (req, res) => {
+  app.post("/api/cleanup-jobs/generate/:cleanupId", requireApiKey, aiRateLimit, async (req, res) => {
     try {
       const { cleanupId } = req.params;
 

@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import type { Express, Request, Response } from "express";
 import { textToSpeechBuffer } from "./elevenlabs";
+import { aiRateLimit, voiceRateLimit, requireApiKey } from "./rateLimiter";
 
 const groqApiKey = process.env.GROQ_API_KEY;
 
@@ -544,7 +545,7 @@ export function registerLiveOpsRoutes(app: Express): void {
     });
   });
 
-  app.post("/api/liveops/briefing", async (req: Request, res: Response) => {
+  app.post("/api/liveops/briefing", requireApiKey, aiRateLimit, async (req: Request, res: Response) => {
     try {
       const { incidentType, zone, severity, windSpeed, currentDirection } = req.body;
       if (!incidentType || !zone || severity === undefined) {
@@ -573,7 +574,7 @@ export function registerLiveOpsRoutes(app: Express): void {
     }
   });
 
-  app.post("/api/liveops/voice-alert", async (req: Request, res: Response) => {
+  app.post("/api/liveops/voice-alert", requireApiKey, voiceRateLimit, async (req: Request, res: Response) => {
     try {
       const { text } = req.body;
       if (!text || typeof text !== "string") {

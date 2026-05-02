@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { getApiKeyHeaders } from "@/lib/apiKey";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -1025,7 +1026,7 @@ function JobListingsSection({ cleanupId, cleanupName }: { cleanupId: string; cle
   useEffect(() => {
     if (!isLoading && jobs && jobs.length === 0 && !generating && !generated) {
       setGenerating(true);
-      fetch(`/api/cleanup-jobs/generate/${cleanupId}`, { method: "POST" })
+      getApiKeyHeaders().then(apiHeaders => fetch(`/api/cleanup-jobs/generate/${cleanupId}`, { method: "POST", headers: { ...apiHeaders } }))
         .then(res => res.json())
         .then(() => {
           setGenerated(true);

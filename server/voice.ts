@@ -1,6 +1,7 @@
 import type { Express, Request, Response } from "express";
 import { textToSpeechBuffer } from "./elevenlabs";
 import crypto from "crypto";
+import { voiceRateLimit, requireApiKey } from "./rateLimiter";
 
 const audioCache = new Map<string, { buffer: Buffer; createdAt: number }>();
 
@@ -27,7 +28,7 @@ const VOICE_MODES: Record<string, { voiceId: string; stability: number; similari
 };
 
 export function registerVoiceRoutes(app: Express): void {
-  app.post("/api/voice/briefing", async (req: Request, res: Response) => {
+  app.post("/api/voice/briefing", requireApiKey, voiceRateLimit, async (req: Request, res: Response) => {
     try {
       const { text, mode } = req.body;
       if (!text || typeof text !== "string") {

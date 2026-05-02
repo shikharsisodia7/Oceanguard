@@ -3,6 +3,7 @@ import type { Express, Request, Response } from "express";
 import { db } from "./db";
 import { droneScans, alerts } from "@shared/schema";
 import { desc } from "drizzle-orm";
+import { aiRateLimit, requireApiKey } from "./rateLimiter";
 
 const groqApiKey = process.env.GROQ_API_KEY;
 const useGroq = !!groqApiKey;
@@ -88,13 +89,20 @@ BEHAVIOR GUIDELINES:
 - Suggest how drone monitoring technology could help with the topic being discussed
 - Format responses with clear structure using headers, bullet points, and bold text when appropriate`;
 
+const MAX_MESSAGES = 20;
+const MAX_MESSAGE_CHARS = 4000;
+
 export function registerChatbotRoutes(app: Express): void {
-  app.post("/api/chat", async (req: Request, res: Response) => {
+  app.post("/api/chat", requireApiKey, aiRateLimit, async (req: Request, res: Response) => {
     try {
       const { messages: userMessages } = req.body;
 
       if (!userMessages || !Array.isArray(userMessages)) {
         return res.status(400).json({ error: "Messages array is required" });
+      }
+
+      if (userMessages.length > MAX_MESSAGES) {
+        return res.status(400).json({ error: `Too many messages. Maximum allowed is ${MAX_MESSAGES}.` });
       }
 
       const liveData = await getLiveDataContext();
@@ -108,7 +116,7 @@ export function registerChatbotRoutes(app: Express): void {
         systemMessage,
         ...userMessages.map((m: any) => ({
           role: m.role as "user" | "assistant",
-          content: m.content,
+          content: typeof m.content === "string" ? m.content.slice(0, MAX_MESSAGE_CHARS) : "",
         })),
       ];
 

@@ -82,8 +82,7 @@ export async function initiateOutboundCall(
     console.log(
       "Twilio call initiated:",
       call.sid,
-      "to:",
-      formattedTo,
+      "to: [redacted]",
       "for:",
       operationName,
       "using Snowflake Cortex + ElevenLabs TTS"

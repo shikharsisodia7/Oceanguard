@@ -84,16 +84,19 @@ export async function analyzeOceanData(
     kelpDensity: c.kelpDensity,
     trashLevel: c.trashLevel,
     healthScore: c.overallScore,
-    rating: c.overallRating,
+    kelpRating: c.kelpHealthRating,
+    trashRating: c.trashRating,
   }));
 
   const recentScans = scanData.slice(0, 5).map(s => ({
-    zone: s.zone,
+    location: s.location,
+    scanName: s.scanName,
     algae: s.algaeLevel,
-    greenery: s.greeneryLevel,
+    greenery: s.greeneryIndex,
     waterQuality: s.waterQuality,
     temperature: s.temperature,
-    salinity: s.salinity,
+    phLevel: s.phLevel,
+    dissolvedOxygen: s.dissolvedOxygen,
   }));
 
   const prompts: Record<string, string> = {

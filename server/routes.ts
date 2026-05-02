@@ -503,7 +503,7 @@ export async function registerRoutes(
       const cities = await storage.getCities();
       const scans = await storage.getScans();
       const cityContext = cities.slice(0, 10).map(c => `${c.cityName} (${c.country}): kelp=${c.kelpDensity}%, trash=${c.trashLevel}%, score=${c.overallScore}`).join("\n");
-      const scanContext = scans.slice(0, 5).map(s => `Zone ${s.zone}: algae=${s.algaeLevel}%, greenery=${s.greeneryLevel}%, waterQuality=${s.waterQuality}%`).join("\n");
+      const scanContext = scans.slice(0, 5).map(s => `${s.location} (${s.scanName}): algae=${s.algaeLevel}%, greenery=${s.greeneryIndex}%, waterQuality=${s.waterQuality}%`).join("\n");
 
       const fullPrompt = `You are OceanGuard's AI data analyst powered by Snowflake Cortex. You have access to live ocean monitoring data.
 
@@ -885,7 +885,7 @@ OPERATION DETAILS:
 - Status: ${operation.status}
 - Priority: ${operation.priority}
 - Estimated Trash: ${operation.trashCollected || 0} kg
-- Area: ${operation.areaCleaned || 0} km2
+- Area: ${operation.areaCleanedKm2 || 0} km2
 - Drones Needed: ${operation.dronesDeployed || 0}
 - Type: Marine debris cleanup and ocean restoration
 

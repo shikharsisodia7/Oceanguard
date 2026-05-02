@@ -66,11 +66,11 @@ function FeatureCard({ icon: Icon, title, description }: { icon: any; title: str
 
 export default function Landing() {
   const { data: cities } = useQuery<Array<{ id: string }>>({ queryKey: ["/api/cities"] });
-  const { data: scans } = useQuery<Array<{ id: string }>>({ queryKey: ["/api/scans"] });
+  const { data: scansCount } = useQuery<{ count: number }>({ queryKey: ["/api/scans/count"] });
   const { data: leaderboard } = useQuery<Array<{ school: { id: string } }>>({ queryKey: ["/api/scoreboard/leaderboard"] });
 
   const cityCount = cities?.length ?? 20;
-  const scanCount = scans?.length ?? 0;
+  const scanCount = scansCount?.count ?? 0;
   const schoolCount = leaderboard?.length ?? 8;
   const formatScans = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n > 0 ? `${n}` : "500+");
 
@@ -79,9 +79,10 @@ export default function Landing() {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-ocean.png"
+            src="/images/hero-ocean.jpg"
             alt="Ocean aerial view"
             className="w-full h-full object-cover"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
         </div>
@@ -270,7 +271,7 @@ export default function Landing() {
               viewport={{ once: true }}
             >
               <img
-                src="/images/drone-scanner.png"
+                src="/images/drone-scanner.jpg"
                 alt="Environmental monitoring drone"
                 className="rounded-md w-full"
               />

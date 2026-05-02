@@ -52,7 +52,7 @@ export default function Technology() {
         className="relative rounded-md overflow-hidden"
       >
         <img
-          src="/images/data-viz.png"
+          src="/images/data-viz.jpg"
           alt="Data visualization"
           className="w-full h-48 object-cover"
         />

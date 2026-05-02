@@ -1,4 +1,5 @@
 import { Switch, Route } from "wouter";
+import { lazy, Suspense } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -6,47 +7,55 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ThemeProvider, ThemeToggle } from "@/components/theme-provider";
-import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
-import Dashboard from "@/pages/dashboard";
-import Technology from "@/pages/technology";
-import Reports from "@/pages/reports";
-import CarbonCredits from "@/pages/carbon";
-import Analytics from "@/pages/analytics";
-import Tracking from "@/pages/tracking";
-import Cleanup from "@/pages/cleanup";
-import ExecuTorchPage from "@/pages/executorch";
-import FoodChain from "@/pages/food-chain";
-import Scoreboard, { ScoreboardAdmin } from "@/pages/scoreboard";
-import ResponsibleAI from "@/pages/responsible-ai";
-import Game from "@/pages/game";
-import LiveOps from "@/pages/liveops";
-import Impact from "@/pages/impact";
-import DroneDemo from "@/pages/drone-demo";
-import { Chatbot } from "@/components/chatbot";
+
+const NotFound = lazy(() => import("@/pages/not-found"));
+const Dashboard = lazy(() => import("@/pages/dashboard"));
+const Technology = lazy(() => import("@/pages/technology"));
+const Reports = lazy(() => import("@/pages/reports"));
+const CarbonCredits = lazy(() => import("@/pages/carbon"));
+const Analytics = lazy(() => import("@/pages/analytics"));
+const Tracking = lazy(() => import("@/pages/tracking"));
+const Cleanup = lazy(() => import("@/pages/cleanup"));
+const ExecuTorchPage = lazy(() => import("@/pages/executorch"));
+const FoodChain = lazy(() => import("@/pages/food-chain"));
+const Scoreboard = lazy(() => import("@/pages/scoreboard"));
+const ScoreboardAdmin = lazy(() => import("@/pages/scoreboard").then(m => ({ default: m.ScoreboardAdmin })));
+const ResponsibleAI = lazy(() => import("@/pages/responsible-ai"));
+const Game = lazy(() => import("@/pages/game"));
+const LiveOps = lazy(() => import("@/pages/liveops"));
+const Impact = lazy(() => import("@/pages/impact"));
+const DroneDemo = lazy(() => import("@/pages/drone-demo"));
+const Chatbot = lazy(() => import("@/components/chatbot").then(m => ({ default: m.Chatbot })));
+
+function PageFallback() {
+  return <div className="p-8 text-muted-foreground">Loading…</div>;
+}
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Landing} />
-      <Route path="/dashboard" component={Dashboard} />
-      <Route path="/tracking" component={Tracking} />
-      <Route path="/cleanup" component={Cleanup} />
-      <Route path="/reports" component={Reports} />
-      <Route path="/carbon" component={CarbonCredits} />
-      <Route path="/analytics" component={Analytics} />
-      <Route path="/technology" component={Technology} />
-      <Route path="/scoreboard" component={Scoreboard} />
-      <Route path="/scoreboard/admin" component={ScoreboardAdmin} />
-      <Route path="/edge-ai" component={ExecuTorchPage} />
-      <Route path="/food-chain" component={FoodChain} />
-      <Route path="/responsible-ai" component={ResponsibleAI} />
-      <Route path="/game" component={Game} />
-      <Route path="/liveops" component={LiveOps} />
-      <Route path="/impact" component={Impact} />
-      <Route path="/drone-demo" component={DroneDemo} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<PageFallback />}>
+      <Switch>
+        <Route path="/" component={Landing} />
+        <Route path="/dashboard" component={Dashboard} />
+        <Route path="/tracking" component={Tracking} />
+        <Route path="/cleanup" component={Cleanup} />
+        <Route path="/reports" component={Reports} />
+        <Route path="/carbon" component={CarbonCredits} />
+        <Route path="/analytics" component={Analytics} />
+        <Route path="/technology" component={Technology} />
+        <Route path="/scoreboard" component={Scoreboard} />
+        <Route path="/scoreboard/admin" component={ScoreboardAdmin} />
+        <Route path="/edge-ai" component={ExecuTorchPage} />
+        <Route path="/food-chain" component={FoodChain} />
+        <Route path="/responsible-ai" component={ResponsibleAI} />
+        <Route path="/game" component={Game} />
+        <Route path="/liveops" component={LiveOps} />
+        <Route path="/impact" component={Impact} />
+        <Route path="/drone-demo" component={DroneDemo} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
@@ -74,7 +83,9 @@ function App() {
               </div>
             </div>
           </SidebarProvider>
-          <Chatbot />
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>

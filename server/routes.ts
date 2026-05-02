@@ -40,6 +40,18 @@ export async function registerRoutes(
     res.json(scans);
   });
 
+  app.get("/api/scans/count", async (_req, res) => {
+    const count = await storage.getScansCount();
+    res.set("Cache-Control", "public, max-age=60");
+    res.json({ count });
+  });
+
+  app.get("/api/alerts/count", async (_req, res) => {
+    const count = await storage.getAlertsCount();
+    res.set("Cache-Control", "public, max-age=60");
+    res.json({ count });
+  });
+
   app.get("/api/scans/:id", async (req, res) => {
     const scan = await storage.getScan(req.params.id);
     if (!scan) return res.status(404).json({ message: "Scan not found" });
@@ -81,6 +93,7 @@ export async function registerRoutes(
 
   app.get("/api/cities", async (_req, res) => {
     const cities = await storage.getCities();
+    res.set("Cache-Control", "public, max-age=120");
     res.json(cities);
   });
 

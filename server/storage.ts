@@ -25,9 +25,11 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   getScans(): Promise<DroneScan[]>;
   getScansSince(since: Date): Promise<DroneScan[]>;
+  getScansCount(): Promise<number>;
   getScan(id: string): Promise<DroneScan | undefined>;
   createScan(scan: InsertDroneScan): Promise<DroneScan>;
   getAlerts(): Promise<Alert[]>;
+  getAlertsCount(): Promise<number>;
   getAlertsByScan(scanId: string): Promise<Alert[]>;
   createAlert(alert: InsertAlert): Promise<Alert>;
   resolveAlert(id: string): Promise<Alert | undefined>;
@@ -89,6 +91,16 @@ export class DatabaseStorage implements IStorage {
 
   async getScansSince(since: Date): Promise<DroneScan[]> {
     return db.select().from(droneScans).where(gte(droneScans.scanDate, since)).orderBy(desc(droneScans.scanDate));
+  }
+
+  async getScansCount(): Promise<number> {
+    const [row] = await db.select({ c: sql<number>`count(*)::int` }).from(droneScans);
+    return row?.c ?? 0;
+  }
+
+  async getAlertsCount(): Promise<number> {
+    const [row] = await db.select({ c: sql<number>`count(*)::int` }).from(alerts);
+    return row?.c ?? 0;
   }
 
   async getScan(id: string): Promise<DroneScan | undefined> {

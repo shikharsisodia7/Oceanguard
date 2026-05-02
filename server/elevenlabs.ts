@@ -38,8 +38,26 @@ export async function getElevenLabsApiKey() {
   return await getCredentials();
 }
 
-export async function textToSpeechBuffer(text: string, voiceId: string = 'pFZP5JQG7iQjIQuC4Bku'): Promise<Buffer> {
+export interface TtsOptions {
+  stability?: number;
+  similarityBoost?: number;
+  speed?: number;
+}
+
+export async function textToSpeechBuffer(
+  text: string,
+  voiceId: string = 'pFZP5JQG7iQjIQuC4Bku',
+  options: TtsOptions = {}
+): Promise<Buffer> {
   const apiKey = await getCredentials();
+
+  const voiceSettings: Record<string, number> = {
+    stability: options.stability ?? 0.5,
+    similarity_boost: options.similarityBoost ?? 0.75,
+  };
+  if (options.speed !== undefined) {
+    voiceSettings.speed = Math.max(0.7, Math.min(1.2, options.speed));
+  }
 
   const response = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
@@ -53,10 +71,7 @@ export async function textToSpeechBuffer(text: string, voiceId: string = 'pFZP5J
       body: JSON.stringify({
         text,
         model_id: 'eleven_flash_v2_5',
-        voice_settings: {
-          stability: 0.5,
-          similarity_boost: 0.75,
-        },
+        voice_settings: voiceSettings,
       }),
     }
   );

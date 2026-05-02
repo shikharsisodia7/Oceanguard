@@ -380,7 +380,7 @@ export async function initConversation(params: {
     : "the coming weeks";
 
   const locationPhrase = params.cityName ? ` near ${params.cityName}` : "";
-  const greeting = `Hello! My name is Alex, and I'm calling from OceanGuard, an ocean health monitoring organization. We've been using our AI drone fleet to survey coastal areas${locationPhrase}, and our data shows there's a significant amount of marine debris that needs attention. We're looking into organizing a cleanup operation called ${params.operationName}, tentatively planned for around ${formattedDate}. I wanted to reach out to ask whether something like that would be feasible at your location. Would you be able to help me with a few questions about the site?`;
+  const greeting = `Hi, this is Alex from OceanGuard. Our drones spotted marine debris${locationPhrase}, and we're planning a cleanup called ${params.operationName} around ${formattedDate}. Do you have a minute for a few quick questions?`;
 
   const state: ConversationState = {
     callLogId: params.callLogId,
@@ -404,7 +404,7 @@ export async function initConversation(params: {
 
   const audioId = `greeting-${params.callLogId}`;
   try {
-    const audioBuffer = await textToSpeechBuffer(greeting);
+    const audioBuffer = await textToSpeechBuffer(greeting, undefined, { speed: 1.15 });
     audioCache.set(audioId, audioBuffer);
   } catch (err: any) {
     console.error("ElevenLabs TTS greeting failed:", err.message);
@@ -594,7 +594,7 @@ Generate your next spoken response:`;
 
   const audioId = `response-${callLogId}-${state.turnCount}`;
   try {
-    const audioBuffer = await textToSpeechBuffer(responseText);
+    const audioBuffer = await textToSpeechBuffer(responseText, undefined, { speed: 1.15 });
     audioCache.set(audioId, audioBuffer);
   } catch (err: any) {
     console.error("ElevenLabs TTS response failed:", err.message);

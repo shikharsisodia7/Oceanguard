@@ -15,6 +15,8 @@ export const routeImports: Record<string, () => Promise<any>> = {
   "/liveops": () => import("@/pages/liveops"),
   "/impact": () => import("@/pages/impact"),
   "/drone-demo": () => import("@/pages/drone-demo"),
+  "/our-mission": () => import("@/pages/our-mission"),
+  "/business": () => import("@/pages/business"),
 };
 
 const preloaded = new Set<string>();

@@ -27,6 +27,8 @@ const Game = lazy(routeImports["/game"]);
 const LiveOps = lazy(routeImports["/liveops"]);
 const Impact = lazy(routeImports["/impact"]);
 const DroneDemo = lazy(routeImports["/drone-demo"]);
+const OurMission = lazy(routeImports["/our-mission"]);
+const Business = lazy(routeImports["/business"]);
 const Chatbot = lazy(() => import("@/components/chatbot").then(m => ({ default: m.Chatbot })));
 
 if (typeof window !== "undefined") {
@@ -61,6 +63,8 @@ function Router() {
         <Route path="/liveops" component={LiveOps} />
         <Route path="/impact" component={Impact} />
         <Route path="/drone-demo" component={DroneDemo} />
+        <Route path="/our-mission" component={OurMission} />
+        <Route path="/business" component={Business} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

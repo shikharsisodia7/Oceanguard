@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation, Link } from "wouter";
 import { preloadRoute } from "@/lib/route-preload";
 import {
@@ -9,50 +10,127 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
   Home,
   BarChart3,
   FileText,
-  Cpu,
   Waves,
   Coins,
   Activity,
   Globe,
   Trash2,
   Trophy,
-  Zap,
   Fish,
-  Shield,
   Gamepad2,
-  Radio,
   Heart,
-  Plane,
+  Info,
+  GraduationCap,
+  Users,
+  Briefcase,
+  ChevronDown,
 } from "lucide-react";
 
-const navItems = [
-  { title: "Home", url: "/", icon: Home },
-  { title: "Live Ops", url: "/liveops", icon: Radio },
-  { title: "Dashboard", url: "/dashboard", icon: BarChart3 },
-  { title: "Global Tracking", url: "/tracking", icon: Globe },
-  { title: "Cleanup", url: "/cleanup", icon: Trash2 },
-  { title: "AI Reports", url: "/reports", icon: FileText },
-  { title: "Carbon Credits", url: "/carbon", icon: Coins },
-  { title: "Analytics", url: "/analytics", icon: Activity },
-  { title: "Food Chain", url: "/food-chain", icon: Fish },
-  { title: "Scoreboard", url: "/scoreboard", icon: Trophy },
-  { title: "Edge AI", url: "/edge-ai", icon: Zap },
-  { title: "Ocean Response", url: "/game", icon: Gamepad2 },
-  { title: "Drone Demo", url: "/drone-demo", icon: Plane },
-  { title: "Responsible AI", url: "/responsible-ai", icon: Shield },
-  { title: "Impact", url: "/impact", icon: Heart },
-  { title: "Technology", url: "/technology", icon: Cpu },
-];
+type NavLeaf = { title: string; url: string; icon: any };
+type NavGroup = { title: string; icon: any; items: NavLeaf[] };
+
+const informationGroup: NavGroup = {
+  title: "Information",
+  icon: Info,
+  items: [
+    { title: "Analytics", url: "/analytics", icon: Activity },
+    { title: "AI Reports", url: "/reports", icon: FileText },
+    { title: "Dashboard", url: "/dashboard", icon: BarChart3 },
+  ],
+};
+
+const educationGroup: NavGroup = {
+  title: "Education",
+  icon: GraduationCap,
+  items: [
+    { title: "Global Tracking", url: "/tracking", icon: Globe },
+    { title: "Food Chain", url: "/food-chain", icon: Fish },
+    { title: "Ocean Response", url: "/game", icon: Gamepad2 },
+  ],
+};
+
+const communityGroup: NavGroup = {
+  title: "Community",
+  icon: Users,
+  items: [
+    { title: "Cleanup", url: "/cleanup", icon: Trash2 },
+    { title: "Scoreboard", url: "/scoreboard", icon: Trophy },
+    { title: "Carbon Credits", url: "/carbon", icon: Coins },
+  ],
+};
+
+const navGroups: NavGroup[] = [informationGroup, educationGroup, communityGroup];
+
+function NavGroupSection({
+  group,
+  currentPath,
+}: {
+  group: NavGroup;
+  currentPath: string;
+}) {
+  const containsActive = group.items.some((item) => item.url === currentPath);
+  const [open, setOpen] = useState(containsActive);
+  const Icon = group.icon;
+  const slug = group.title.toLowerCase();
+
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} className="group/collapsible">
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton
+            data-testid={`button-group-${slug}`}
+            isActive={containsActive}
+            onMouseEnter={() => group.items.forEach((it) => preloadRoute(it.url))}
+          >
+            <Icon />
+            <span>{group.title}</span>
+            <ChevronDown className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <SidebarMenuSub>
+            {group.items.map((item) => (
+              <SidebarMenuSubItem key={item.url}>
+                <SidebarMenuSubButton asChild isActive={currentPath === item.url}>
+                  <Link
+                    href={item.url}
+                    data-testid={`link-nav-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
+                    onMouseEnter={() => preloadRoute(item.url)}
+                    onFocus={() => preloadRoute(item.url)}
+                    onTouchStart={() => preloadRoute(item.url)}
+                  >
+                    <item.icon />
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            ))}
+          </SidebarMenuSub>
+        </CollapsibleContent>
+      </SidebarMenuItem>
+    </Collapsible>
+  );
+}
 
 export function AppSidebar() {
   const [location] = useLocation();
+  const homeActive = location === "/" || location === "/our-mission";
+  const [homeOpen, setHomeOpen] = useState(homeActive);
 
   return (
     <Sidebar>
@@ -74,25 +152,66 @@ export function AppSidebar() {
           <SidebarGroupLabel>Platform</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={location === item.url}
-                  >
-                    <Link
-                      href={item.url}
-                      data-testid={`link-nav-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
-                      onMouseEnter={() => preloadRoute(item.url)}
-                      onFocus={() => preloadRoute(item.url)}
-                      onTouchStart={() => preloadRoute(item.url)}
+              <Collapsible open={homeOpen} onOpenChange={setHomeOpen} className="group/collapsible">
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton
+                      data-testid="button-group-home"
+                      isActive={homeActive}
+                      onMouseEnter={() => preloadRoute("/our-mission")}
                     >
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
+                      <Home />
+                      <span>Home</span>
+                      <ChevronDown className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <SidebarMenuSub>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton asChild isActive={location === "/"}>
+                          <Link href="/" data-testid="link-nav-home">
+                            <Home />
+                            <span>Landing</span>
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton asChild isActive={location === "/our-mission"}>
+                          <Link
+                            href="/our-mission"
+                            data-testid="link-nav-our-mission"
+                            onMouseEnter={() => preloadRoute("/our-mission")}
+                            onFocus={() => preloadRoute("/our-mission")}
+                            onTouchStart={() => preloadRoute("/our-mission")}
+                          >
+                            <Heart />
+                            <span>Our Mission</span>
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    </SidebarMenuSub>
+                  </CollapsibleContent>
                 </SidebarMenuItem>
+              </Collapsible>
+
+              {navGroups.map((group) => (
+                <NavGroupSection key={group.title} group={group} currentPath={location} />
               ))}
+
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={location === "/business"}>
+                  <Link
+                    href="/business"
+                    data-testid="link-nav-business"
+                    onMouseEnter={() => preloadRoute("/business")}
+                    onFocus={() => preloadRoute("/business")}
+                    onTouchStart={() => preloadRoute("/business")}
+                  >
+                    <Briefcase />
+                    <span>Business</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

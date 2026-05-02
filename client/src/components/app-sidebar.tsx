@@ -208,7 +208,7 @@ export function AppSidebar() {
                     onTouchStart={() => preloadRoute("/business")}
                   >
                     <Briefcase />
-                    <span>Business</span>
+                    <span>Optimizing Workflows</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

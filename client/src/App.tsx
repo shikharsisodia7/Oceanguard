@@ -8,25 +8,33 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ThemeProvider, ThemeToggle } from "@/components/theme-provider";
 import Landing from "@/pages/landing";
+import { routeImports, preloadAllRoutes } from "@/lib/route-preload";
 
 const NotFound = lazy(() => import("@/pages/not-found"));
-const Dashboard = lazy(() => import("@/pages/dashboard"));
-const Technology = lazy(() => import("@/pages/technology"));
-const Reports = lazy(() => import("@/pages/reports"));
-const CarbonCredits = lazy(() => import("@/pages/carbon"));
-const Analytics = lazy(() => import("@/pages/analytics"));
-const Tracking = lazy(() => import("@/pages/tracking"));
-const Cleanup = lazy(() => import("@/pages/cleanup"));
-const ExecuTorchPage = lazy(() => import("@/pages/executorch"));
-const FoodChain = lazy(() => import("@/pages/food-chain"));
-const Scoreboard = lazy(() => import("@/pages/scoreboard"));
+const Dashboard = lazy(routeImports["/dashboard"]);
+const Technology = lazy(routeImports["/technology"]);
+const Reports = lazy(routeImports["/reports"]);
+const CarbonCredits = lazy(routeImports["/carbon"]);
+const Analytics = lazy(routeImports["/analytics"]);
+const Tracking = lazy(routeImports["/tracking"]);
+const Cleanup = lazy(routeImports["/cleanup"]);
+const ExecuTorchPage = lazy(routeImports["/edge-ai"]);
+const FoodChain = lazy(routeImports["/food-chain"]);
+const Scoreboard = lazy(routeImports["/scoreboard"]);
 const ScoreboardAdmin = lazy(() => import("@/pages/scoreboard").then(m => ({ default: m.ScoreboardAdmin })));
-const ResponsibleAI = lazy(() => import("@/pages/responsible-ai"));
-const Game = lazy(() => import("@/pages/game"));
-const LiveOps = lazy(() => import("@/pages/liveops"));
-const Impact = lazy(() => import("@/pages/impact"));
-const DroneDemo = lazy(() => import("@/pages/drone-demo"));
+const ResponsibleAI = lazy(routeImports["/responsible-ai"]);
+const Game = lazy(routeImports["/game"]);
+const LiveOps = lazy(routeImports["/liveops"]);
+const Impact = lazy(routeImports["/impact"]);
+const DroneDemo = lazy(routeImports["/drone-demo"]);
 const Chatbot = lazy(() => import("@/components/chatbot").then(m => ({ default: m.Chatbot })));
+
+if (typeof window !== "undefined") {
+  const kick = () => preloadAllRoutes();
+  const ric: any = (window as any).requestIdleCallback;
+  if (ric) ric(kick, { timeout: 4000 });
+  else setTimeout(kick, 1500);
+}
 
 function PageFallback() {
   return <div className="p-8 text-muted-foreground">Loading…</div>;

@@ -1,4 +1,5 @@
 import { useLocation, Link } from "wouter";
+import { preloadRoute } from "@/lib/route-preload";
 import {
   Sidebar,
   SidebarContent,
@@ -79,7 +80,13 @@ export function AppSidebar() {
                     asChild
                     isActive={location === item.url}
                   >
-                    <Link href={item.url} data-testid={`link-nav-${item.title.toLowerCase().replace(/\s+/g, "-")}`}>
+                    <Link
+                      href={item.url}
+                      data-testid={`link-nav-${item.title.toLowerCase().replace(/\s+/g, "-")}`}
+                      onMouseEnter={() => preloadRoute(item.url)}
+                      onFocus={() => preloadRoute(item.url)}
+                      onTouchStart={() => preloadRoute(item.url)}
+                    >
                       <item.icon />
                       <span>{item.title}</span>
                     </Link>

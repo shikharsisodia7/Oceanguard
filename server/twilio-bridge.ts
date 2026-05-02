@@ -10,6 +10,32 @@ const openai = new OpenAI({
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
 });
 
+const groqApiKey = process.env.GROQ_API_KEY;
+const groq = groqApiKey
+  ? new OpenAI({
+      apiKey: groqApiKey,
+      baseURL: "https://api.groq.com/openai/v1",
+    })
+  : null;
+
+const FALLBACK_QUESTIONS: Record<string, string> = {
+  access: "Got it. Could you tell me a bit about how the cleanup crew would access the site — is there parking nearby, or any gates we'd need to coordinate?",
+  permits: "That helps. Are there any permits, local approvals, or city coordination we'd need to handle before the cleanup?",
+  timing: "Thanks for that. Is there a particular time of day or week that would work best for the crew to be on site?",
+  conditions: "Appreciate that. Could you describe the current state of the debris — roughly how much is there, and what type of waste is most common?",
+  safety: "Good to know. Are there any safety concerns the team should be aware of — strong tides, weather patterns, or anything else?",
+};
+
+function pickFallbackQuestion(state: ConversationState): string {
+  const order = ["access", "timing", "conditions", "safety", "permits"];
+  for (const topic of order) {
+    if (!state.topicsCovered.has(topic) && FALLBACK_QUESTIONS[topic]) {
+      return FALLBACK_QUESTIONS[topic];
+    }
+  }
+  return "Thanks for that. Is there anything else about the site you think our team should know before we plan this cleanup?";
+}
+
 interface ConversationState {
   callLogId: string;
   cleanupId: string;
@@ -107,13 +133,39 @@ YOUR BEHAVIOR:
 IMPORTANT: Generate ONLY your spoken response. No prefixes, labels, or formatting. Just natural speech.`;
 }
 
+const TOPIC_KEYWORDS: Record<string, RegExp> = {
+  access: /\b(access|accessible|entry|entrance|gate|gated|gates|road|roads|path|pathway|trail|trails|reachable|parking lot|parking|driveway|footpath|boardwalk)\b/,
+  permits: /\b(permit|permits|permitted|license|licensed|licence|approval|approved|permission|council|authority|authorities|regulation|regulations|paperwork|red tape|application form|coordinate with)\b/,
+  timing: /(\b(timing|schedule|scheduled|scheduling|time|times|date|dates|morning|mornings|afternoon|afternoons|evening|evenings|noon|midnight|today|tomorrow|tonight|yesterday|weekend|weekends|weekday|weekdays|week|weeks|month|months|hour|hours|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)\b)|(\d{1,2}\s*(a\.?m\.?|p\.?m\.?))|(\d{1,2}:\d{2})/,
+  conditions: /\b(trash|debris|plastic|plastics|garbage|pollution|polluted|litter|littered|junk|seaweed|kelp|oil spill|chemical|sewage|microplastic|microplastics|netting|tangled|fishing nets?|bottles?|cans?|wrappers?|styrofoam|bags?\s+of|piles?\s+of|tons?\s+of|lots?\s+of\s+(trash|debris|plastic|garbage|junk|waste|litter))\b/,
+  safety: /\b(safe|safety|danger|dangerous|hazard|hazardous|hazards|risky|tide|tides|current|currents|wave|waves|weather|storm|storms|stormy|rip current|jellyfish|sharks?|wildlife|injury|injuries|first aid|life vest|life jacket)\b/,
+};
+
 function trackTopicsCovered(state: ConversationState, userText: string) {
   const lower = userText.toLowerCase();
-  if (/access|enter|get to|open|closed|gate|road|path|reach/.test(lower)) state.topicsCovered.add("access");
-  if (/permit|license|approval|permission|city|council|authority|regulation/.test(lower)) state.topicsCovered.add("permits");
-  if (/time|date|schedule|when|morning|afternoon|weekend|weekday|month|week/.test(lower)) state.topicsCovered.add("timing");
-  if (/trash|debris|waste|plastic|garbage|pollution|dirty|mess|litter|junk/.test(lower)) state.topicsCovered.add("conditions");
-  if (/safe|danger|hazard|risk|tide|current|wave|weather|storm/.test(lower)) state.topicsCovered.add("safety");
+
+  for (const [topic, regex] of Object.entries(TOPIC_KEYWORDS)) {
+    if (regex.test(lower)) state.topicsCovered.add(topic);
+  }
+
+  const agentTurns = state.transcript.filter((t) => t.role === "agent");
+  if (agentTurns.length < 2) return;
+
+  const lastAgentMsg = agentTurns[agentTurns.length - 1].text || "";
+  const questionMatches = lastAgentMsg.match(/[^.!?]*\?/g);
+  if (!questionMatches || questionMatches.length === 0) return;
+
+  const lastQuestion = questionMatches[questionMatches.length - 1].toLowerCase();
+
+  const trimmedUser = userText.trim();
+  const wordCount = trimmedUser.split(/\s+/).filter(Boolean).length;
+  const isConfusion = /^(what|huh|sorry|repeat|excuse me|pardon|come again|say again|i don'?t|i did(n'?t)? understand)\b/i.test(trimmedUser);
+  const isSubstantive = wordCount >= 3 && !isConfusion;
+  if (!isSubstantive) return;
+
+  for (const [topic, regex] of Object.entries(TOPIC_KEYWORDS)) {
+    if (regex.test(lastQuestion)) state.topicsCovered.add(topic);
+  }
 }
 
 async function analyzeOutcomeWithAI(state: ConversationState, userText: string): Promise<void> {
@@ -293,7 +345,7 @@ export async function processUserSpeech(
 
   await analyzeOutcomeWithAI(state, speechText);
 
-  let responseText: string;
+  let responseText = "";
   let isFinished = false;
 
   if (state.outcome === "accepted") {
@@ -342,10 +394,10 @@ export async function processUserSpeech(
       responseText = responseText.replace(/^(Agent|Assistant|Response|AI|Alex):\s*/i, "").trim();
 
       if (!responseText) {
-        responseText = "That's good to know. And in terms of the timing, would your site be accessible for a cleanup crew in the coming weeks?";
+        responseText = pickFallbackQuestion(state);
       }
     } catch (err: any) {
-      console.error("OpenAI conversation response failed, trying Snowflake:", err.message);
+      console.error("OpenAI conversation response failed, trying Groq:", err.message);
 
       const prompt = `${systemPrompt}${topicHint}
 
@@ -354,12 +406,42 @@ ${conversationHistory}
 
 Generate your next spoken response:`;
 
-      try {
-        responseText = await snowflakeCortexComplete(prompt, "mistral-large2");
-        responseText = responseText.replace(/^(Agent|Assistant|Response|AI|Alex):\s*/i, "").trim();
-      } catch (cortexErr: any) {
-        console.error("Snowflake Cortex also failed:", cortexErr.message);
-        responseText = "Thank you for sharing that. Could you also tell me about the best timing for a cleanup crew to work at the site?";
+      let aiSucceeded = false;
+
+      if (groq) {
+        try {
+          const groqResponse = await groq.chat.completions.create({
+            model: "llama-3.3-70b-versatile",
+            messages: [
+              { role: "system", content: systemPrompt + topicHint },
+              ...state.messages.map((m) => ({
+                role: m.role as "assistant" | "user",
+                content: m.content,
+              })),
+            ],
+            max_tokens: 150,
+            temperature: 0.7,
+          });
+          responseText = groqResponse.choices[0]?.message?.content?.trim() || "";
+          responseText = responseText.replace(/^(Agent|Assistant|Response|AI|Alex):\s*/i, "").trim();
+          if (responseText) aiSucceeded = true;
+        } catch (groqErr: any) {
+          console.error("Groq fallback also failed, trying Snowflake:", groqErr.message);
+        }
+      }
+
+      if (!aiSucceeded) {
+        try {
+          responseText = await snowflakeCortexComplete(prompt, "mistral-large2");
+          responseText = responseText.replace(/^(Agent|Assistant|Response|AI|Alex):\s*/i, "").trim();
+          if (responseText) aiSucceeded = true;
+        } catch (cortexErr: any) {
+          console.error("Snowflake Cortex also failed:", cortexErr.message);
+        }
+      }
+
+      if (!aiSucceeded) {
+        responseText = pickFallbackQuestion(state);
       }
     }
 

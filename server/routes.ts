@@ -1,4 +1,5 @@
-import type { Express } from "express";
+import { promises as dnsPromises } from "dns";
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertDroneScanSchema, insertAlertSchema, insertCleanupOperationSchema, insertDonationSchema, insertCallLogSchema, insertSchoolSchema, insertSchoolActionSchema } from "@shared/schema";
@@ -542,14 +543,119 @@ Provide a thorough, data-driven response referencing specific values from the mo
     }
   });
 
+  const ALLOWED_SETTING_KEYS = new Set(["external_data_url"]);
+
   app.get("/api/settings/:key", async (req, res) => {
+    if (!ALLOWED_SETTING_KEYS.has(req.params.key)) {
+      return res.status(400).json({ message: "unknown setting key" });
+    }
     const setting = await storage.getSetting(req.params.key);
     res.json(setting || { key: req.params.key, value: "" });
   });
 
+  function isPrivateIpv4(ip: string): boolean {
+    const parts = ip.split(".").map(Number);
+    if (parts.length !== 4 || parts.some((p) => isNaN(p) || p < 0 || p > 255)) return true;
+    const [a, b] = parts;
+    return (
+      a === 127 ||
+      a === 10 ||
+      a === 0 ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 169 && b === 254) ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 198 && (b === 18 || b === 19)) ||
+      a >= 224
+    );
+  }
+
+  function isPrivateIpv6(ip: string): boolean {
+    const normalized = ip.toLowerCase().replace(/^\[|\]$/g, "");
+    return (
+      normalized === "::1" ||
+      normalized.startsWith("fc") ||
+      normalized.startsWith("fd") ||
+      normalized.startsWith("fe80") ||
+      normalized === "::"
+    );
+  }
+
+  function parseUrlForSsrf(rawUrl: string): { hostname: string; protocol: string } | null {
+    try {
+      const parsed = new URL(rawUrl);
+      return { hostname: parsed.hostname.toLowerCase(), protocol: parsed.protocol };
+    } catch {
+      return null;
+    }
+  }
+
+  async function isSafeExternalUrl(rawUrl: string): Promise<boolean> {
+    const parsed = parseUrlForSsrf(rawUrl);
+    if (!parsed) return false;
+    if (parsed.protocol !== "https:") return false;
+
+    const { hostname } = parsed;
+
+    if (hostname === "localhost") return false;
+    if (hostname.endsWith(".local") || hostname.endsWith(".internal") || hostname.endsWith(".localhost")) return false;
+    if (isPrivateIpv6(hostname)) return false;
+
+    const ipv4Literal = hostname.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+    if (ipv4Literal) {
+      return !isPrivateIpv4(hostname);
+    }
+
+    try {
+      const [ipv4Results, ipv6Results] = await Promise.allSettled([
+        dnsPromises.resolve4(hostname),
+        dnsPromises.resolve6(hostname),
+      ]);
+
+      const resolved4 = ipv4Results.status === "fulfilled" ? ipv4Results.value : [];
+      const resolved6 = ipv6Results.status === "fulfilled" ? ipv6Results.value : [];
+
+      if (resolved4.length === 0 && resolved6.length === 0) return false;
+
+      for (const ip of resolved4) {
+        if (isPrivateIpv4(ip)) return false;
+      }
+      for (const ip of resolved6) {
+        if (isPrivateIpv6(ip)) return false;
+      }
+    } catch {
+      return false;
+    }
+
+    return true;
+  }
+
+  function requireAdminKey(req: Request, res: Response): boolean {
+    const adminKey = process.env.ADMIN_API_KEY;
+    if (!adminKey) {
+      res.status(503).json({ message: "Admin API not configured" });
+      return false;
+    }
+    const provided = req.headers["x-admin-key"];
+    const providedStr = Array.isArray(provided) ? provided[0] : provided;
+    if (!providedStr || providedStr !== adminKey) {
+      res.status(403).json({ message: "Forbidden" });
+      return false;
+    }
+    return true;
+  }
+
   app.post("/api/settings", async (req, res) => {
+    if (!requireAdminKey(req, res)) return;
     const { key, value } = req.body;
     if (!key || value === undefined) return res.status(400).json({ message: "key and value required" });
+    if (!ALLOWED_SETTING_KEYS.has(key)) return res.status(400).json({ message: "unknown setting key" });
+    if (key === "external_data_url" && value !== "") {
+      const safe = await isSafeExternalUrl(value);
+      if (!safe) {
+        return res.status(400).json({ message: "URL must use HTTPS and must not target private or reserved addresses" });
+      }
+    }
     const setting = await storage.setSetting(key, value);
     res.json(setting);
   });
@@ -558,17 +664,21 @@ Provide a thorough, data-driven response referencing specific values from the mo
     try {
       const setting = await storage.getSetting("external_data_url");
       if (!setting || !setting.value) {
-        return res.json({ configured: false, data: null, url: "" });
+        return res.json({ configured: false, data: null });
       }
       const url = setting.value;
-      const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      const safe = await isSafeExternalUrl(url);
+      if (!safe) {
+        return res.status(400).json({ configured: true, error: "Configured URL is not permitted", data: null });
+      }
+      const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(5000) });
       if (!response.ok) {
-        return res.json({ configured: true, url, error: `HTTP ${response.status}`, data: null });
+        return res.json({ configured: true, error: "Remote endpoint returned an error", data: null });
       }
       const data = await response.json();
       res.json({ configured: true, url, data, fetchedAt: new Date().toISOString() });
     } catch (err: any) {
-      res.json({ configured: true, error: err.message, data: null });
+      res.json({ configured: true, error: "Failed to fetch external data", data: null });
     }
   });
 

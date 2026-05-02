@@ -780,85 +780,37 @@ function SolanaDonationSection({ cleanupId }: { cleanupId?: string }) {
 }
 
 function ExternalDataSection() {
-  const [editUrl, setEditUrl] = useState("");
-  const [showEdit, setShowEdit] = useState(false);
-
   const { data: extData, isLoading } = useQuery<any>({
     queryKey: ["/api/external-data"],
     refetchInterval: 30000,
   });
 
-  const { data: currentSetting } = useQuery<any>({
-    queryKey: ["/api/settings", "external_data_url"],
-  });
-
-  const saveMutation = useMutation({
-    mutationFn: async (url: string) => {
-      const res = await apiRequest("POST", "/api/settings", { key: "external_data_url", value: url });
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/external-data"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/settings", "external_data_url"] });
-      setShowEdit(false);
-    },
-  });
-
   return (
     <Card className="p-6" data-testid="section-external-data">
-      <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-        <div className="flex items-center gap-2">
-          <Link2 className="h-4 w-4 text-primary" />
-          <h3 className="font-semibold text-foreground text-sm">External Data Service</h3>
-        </div>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => { setShowEdit(!showEdit); setEditUrl(currentSetting?.value || ""); }}
-          data-testid="button-edit-url"
-        >
-          <ExternalLink className="h-3 w-3" />
-          {showEdit ? "Cancel" : "Configure URL"}
-        </Button>
+      <div className="flex items-center gap-2 mb-3">
+        <Link2 className="h-4 w-4 text-primary" />
+        <h3 className="font-semibold text-foreground text-sm">External Data Service</h3>
       </div>
-
-      {showEdit && (
-        <div className="flex gap-2 mb-3">
-          <Input
-            value={editUrl}
-            onChange={(e) => setEditUrl(e.target.value)}
-            placeholder="https://api.example.com/ocean-data"
-            className="flex-1"
-            data-testid="input-external-url"
-          />
-          <Button
-            size="sm"
-            onClick={() => saveMutation.mutate(editUrl)}
-            disabled={saveMutation.isPending || !editUrl.trim()}
-            data-testid="button-save-url"
-          >
-            {saveMutation.isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : "Save"}
-          </Button>
-        </div>
-      )}
 
       {isLoading && <Skeleton className="h-20 w-full" />}
 
       {extData && !extData.configured && (
-        <p className="text-xs text-muted-foreground">No external data URL configured. Click "Configure URL" to set up a data source.</p>
+        <p className="text-xs text-muted-foreground" data-testid="text-external-data-unconfigured">No external data source configured.</p>
       )}
 
       {extData?.configured && extData?.error && (
-        <div className="bg-destructive/10 rounded-md p-3 text-xs text-destructive">
-          Error fetching: {extData.error}
+        <div className="bg-destructive/10 rounded-md p-3 text-xs text-destructive" data-testid="text-external-data-error">
+          Error fetching external data.
         </div>
       )}
 
       {extData?.configured && extData?.data && (
         <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">Source: {extData.url} &middot; Fetched: {new Date(extData.fetchedAt).toLocaleTimeString()}</p>
+          <p className="text-xs text-muted-foreground" data-testid="text-external-data-meta">
+            Fetched: {new Date(extData.fetchedAt).toLocaleTimeString()}
+          </p>
           <div className="bg-muted rounded-md p-3 max-h-[200px] overflow-auto">
-            <pre className="text-xs text-foreground whitespace-pre-wrap font-mono">
+            <pre className="text-xs text-foreground whitespace-pre-wrap font-mono" data-testid="pre-external-data">
               {JSON.stringify(extData.data, null, 2)}
             </pre>
           </div>

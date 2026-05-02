@@ -19,14 +19,17 @@ setInterval(() => {
 const OPERATOR_KEY = process.env.OPERATOR_API_KEY;
 const IS_PROD = process.env.NODE_ENV === "production";
 
-if (IS_PROD && !OPERATOR_KEY) {
+// Auth is opt-in. To enforce operator-key auth on AI/TTS endpoints,
+// set AUTH_REQUIRED=true in the environment. Per-IP rate limits still
+// apply regardless and provide cost protection on their own.
+export const authRequired = process.env.AUTH_REQUIRED === "true";
+
+if (authRequired && !OPERATOR_KEY) {
   console.error(
-    "[security] OPERATOR_API_KEY is not set. " +
+    "[security] AUTH_REQUIRED=true but OPERATOR_API_KEY is not set. " +
     "All AI/TTS endpoints will return 503 until this is configured in Replit Secrets.",
   );
 }
-
-export const authRequired = IS_PROD;
 
 function parseCookie(req: Request, name: string): string | undefined {
   const header = req.headers.cookie || "";
@@ -109,7 +112,7 @@ authRouter.post("/logout", (req: Request, res: Response) => {
 });
 
 export function requireSession(req: Request, res: Response, next: NextFunction): void {
-  if (!IS_PROD) {
+  if (!authRequired) {
     next();
     return;
   }

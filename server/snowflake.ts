@@ -1,7 +1,23 @@
+import OpenAI from "openai";
+
 const SNOWFLAKE_ACCOUNT = process.env.SNOWFLAKE_ACCOUNT;
 const SNOWFLAKE_PAT = process.env.SNOWFLAKE_PAT;
 
 const MAX_PROMPT_LENGTH = 8000;
+
+const groqApiKey = process.env.GROQ_API_KEY;
+const groq = groqApiKey
+  ? new OpenAI({ apiKey: groqApiKey, baseURL: "https://api.groq.com/openai/v1" })
+  : null;
+
+const openaiFallback = process.env.AI_INTEGRATIONS_OPENAI_API_KEY
+  ? new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+    })
+  : null;
+
+let snowflakeAuthBroken = false;
 
 function getSqlApiUrl(): string {
   if (!SNOWFLAKE_ACCOUNT) throw new Error("SNOWFLAKE_ACCOUNT not configured");
@@ -29,10 +45,45 @@ async function executeSql(sql: string): Promise<any> {
 
   if (!response.ok) {
     const errText = await response.text();
+    if (response.status === 401 || response.status === 403) {
+      snowflakeAuthBroken = true;
+    }
     throw new Error(`Snowflake SQL API error (${response.status}): ${errText}`);
   }
 
   return response.json();
+}
+
+async function fallbackComplete(prompt: string): Promise<string> {
+  if (groq) {
+    try {
+      const r = await groq.chat.completions.create({
+        model: "llama-3.3-70b-versatile",
+        messages: [{ role: "user", content: prompt }],
+        temperature: 0.4,
+        max_tokens: 1200,
+      });
+      const content = r.choices[0]?.message?.content?.trim();
+      if (content) return content;
+    } catch (err: any) {
+      console.error("Groq fallback failed:", err.message);
+    }
+  }
+  if (openaiFallback) {
+    try {
+      const r = await openaiFallback.chat.completions.create({
+        model: "gpt-4o-mini",
+        messages: [{ role: "user", content: prompt }],
+        temperature: 0.4,
+        max_completion_tokens: 1200,
+      });
+      const content = r.choices[0]?.message?.content?.trim();
+      if (content) return content;
+    } catch (err: any) {
+      console.error("OpenAI fallback failed:", err.message);
+    }
+  }
+  throw new Error("All AI providers unavailable. Check API keys.");
 }
 
 export async function snowflakeCortexComplete(
@@ -41,6 +92,10 @@ export async function snowflakeCortexComplete(
 ): Promise<string> {
   if (prompt.length > MAX_PROMPT_LENGTH) {
     prompt = prompt.substring(0, MAX_PROMPT_LENGTH);
+  }
+
+  if (snowflakeAuthBroken || !SNOWFLAKE_ACCOUNT || !SNOWFLAKE_PAT) {
+    return fallbackComplete(prompt);
   }
 
   const escapedPrompt = prompt
@@ -52,25 +107,32 @@ export async function snowflakeCortexComplete(
 
   const sql = `SELECT SNOWFLAKE.CORTEX.COMPLETE('${model}', '${escapedPrompt}') AS response;`;
 
-  const result = await executeSql(sql);
+  try {
+    const result = await executeSql(sql);
 
-  if (result.data && result.data.length > 0) {
-    const rawValue = result.data[0][0];
-    if (typeof rawValue === "string") {
-      return rawValue.trim();
+    if (result.data && result.data.length > 0) {
+      const rawValue = result.data[0][0];
+      if (typeof rawValue === "string") {
+        return rawValue.trim();
+      }
+      return String(rawValue);
     }
-    return String(rawValue);
-  }
 
-  if (result.message && result.code !== "090001") {
-    throw new Error(`Snowflake query failed: ${result.message}`);
-  }
+    if (result.message && result.code !== "090001") {
+      throw new Error(`Snowflake query failed: ${result.message}`);
+    }
 
-  throw new Error("No response from Snowflake Cortex");
+    throw new Error("No response from Snowflake Cortex");
+  } catch (err: any) {
+    console.error(`Snowflake Cortex failed, using fallback AI: ${err.message}`);
+    return fallbackComplete(prompt);
+  }
 }
 
 export function isSnowflakeConfigured(): boolean {
-  return !!(SNOWFLAKE_ACCOUNT && SNOWFLAKE_PAT);
+  if (snowflakeAuthBroken) return !!(groq || openaiFallback);
+  if (SNOWFLAKE_ACCOUNT && SNOWFLAKE_PAT) return true;
+  return !!(groq || openaiFallback);
 }
 
 export async function analyzeOceanData(

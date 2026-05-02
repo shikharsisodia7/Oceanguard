@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -64,6 +65,15 @@ function FeatureCard({ icon: Icon, title, description }: { icon: any; title: str
 }
 
 export default function Landing() {
+  const { data: cities } = useQuery<Array<{ id: string }>>({ queryKey: ["/api/cities"] });
+  const { data: scans } = useQuery<Array<{ id: string }>>({ queryKey: ["/api/scans"] });
+  const { data: leaderboard } = useQuery<Array<{ school: { id: string } }>>({ queryKey: ["/api/scoreboard/leaderboard"] });
+
+  const cityCount = cities?.length ?? 20;
+  const scanCount = scans?.length ?? 0;
+  const schoolCount = leaderboard?.length ?? 8;
+  const formatScans = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n > 0 ? `${n}` : "500+");
+
   return (
     <div className="min-h-screen">
       <div className="relative overflow-hidden">
@@ -117,16 +127,16 @@ export default function Landing() {
             className="grid grid-cols-2 md:grid-cols-4 gap-6"
           >
             <motion.div variants={fadeIn}>
-              <StatCard icon={Globe} value="20" label="Cities Monitored" />
+              <StatCard icon={Globe} value={String(cityCount)} label="Cities Monitored" />
             </motion.div>
             <motion.div variants={fadeIn}>
-              <StatCard icon={Scan} value="500+" label="AI Scans Processed" />
+              <StatCard icon={Scan} value={formatScans(scanCount)} label="AI Scans Processed" />
             </motion.div>
             <motion.div variants={fadeIn}>
               <StatCard icon={Droplets} value="98%" label="Detection Accuracy" />
             </motion.div>
             <motion.div variants={fadeIn}>
-              <StatCard icon={Leaf} value="8" label="Schools Engaged" />
+              <StatCard icon={Leaf} value={String(schoolCount)} label="Schools Engaged" />
             </motion.div>
           </motion.div>
         </div>
@@ -367,7 +377,7 @@ export default function Landing() {
               {
                 icon: Globe,
                 title: "Scale to Every Coastline",
-                desc: "Currently monitoring 20 cities across 6 continents. Architecture supports unlimited expansion with real-time data feeds and edge AI processing.",
+                desc: `Currently monitoring ${cityCount} cities across 6 continents. Architecture supports unlimited expansion with real-time data feeds and edge AI processing.`,
               },
               {
                 icon: Coins,

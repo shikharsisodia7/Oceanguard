@@ -15,6 +15,7 @@ import { registerVoiceRoutes } from "./voice";
 import { registerTrustRoutes } from "./trust";
 import { registerForecastRoutes } from "./forecast";
 import { registerDroneRoutes } from "./drone";
+import { registerSeedanceRoutes } from "./seedance";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
@@ -30,6 +31,7 @@ export async function registerRoutes(
   registerVoiceRoutes(app);
   registerForecastRoutes(app);
   registerDroneRoutes(app);
+  registerSeedanceRoutes(app);
   app.get("/api/scans", async (req, res) => {
     const since = req.query.since ? new Date(req.query.since as string) : undefined;
     const limit = req.query.limit ? Math.min(parseInt(req.query.limit as string, 10) || 0, 500) : undefined;

@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { DroneScan, Alert } from "@shared/schema";
 import { TrustBadge } from "@/components/trust-badge";
+import { SeedanceVideoCard } from "@/components/seedance-video-card";
 import {
   Waves,
   Leaf,
@@ -274,6 +275,11 @@ export default function Dashboard() {
     staleTime: TEN_MINUTES,
   });
 
+  const { data: seedanceStatus } = useQuery<{ configured: boolean; keyCount: number; model: string }>({
+    queryKey: ["/api/seedance/status"],
+    staleTime: TEN_MINUTES,
+  });
+
   useEffect(() => {
     if (scansUpdatedAt) setLastUpdate(new Date(scansUpdatedAt));
   }, [scansUpdatedAt]);
@@ -490,6 +496,15 @@ export default function Dashboard() {
           </BarChart>
         </ResponsiveContainer>
       </Card>
+
+      <SeedanceVideoCard
+        configured={!!seedanceStatus?.configured}
+        defaultPrompt={
+          latestScans[0]
+            ? `Cinematic aerial drone footage of ${latestScans[0].location}, monitoring ocean health, water quality at ${latestScans[0].waterQuality.toFixed(0)} percent and algae level at ${latestScans[0].algaeLevel.toFixed(0)} percent, golden hour lighting, photoreal, 4K`
+            : undefined
+        }
+      />
 
       <Tabs defaultValue="scans">
         <TabsList>

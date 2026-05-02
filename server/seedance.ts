@@ -5,7 +5,16 @@ const RAW_KEYS =
   process.env.SEEDANCE_API_KEY ||
   "";
 
-const KEYS = RAW_KEYS.split(",").map((k) => k.trim()).filter(Boolean);
+// Accept commas, semicolons, whitespace, or newlines as separators so users can
+// paste keys however they like. Lowercase to normalize (UUIDs are case-insensitive).
+const KEYS = Array.from(
+  new Set(
+    RAW_KEYS
+      .split(/[\s,;]+/)
+      .map((k) => k.trim().replace(/^["']|["']$/g, "").toLowerCase())
+      .filter((k) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(k)),
+  ),
+);
 const BASE_URL = (process.env.SEEDANCE_BASE_URL || "https://ark.cn-beijing.volces.com/api/v3").replace(/\/+$/, "");
 const MODEL = process.env.SEEDANCE_MODEL || "doubao-seedance-1-0-pro-250528";
 
@@ -106,6 +115,8 @@ export function registerSeedanceRoutes(app: Express) {
     res.json({
       configured: isSeedanceConfigured(),
       keyCount: KEYS.length,
+      keyFingerprints: KEYS.map((k) => `${k.slice(0, 8)}…${k.slice(-4)}`),
+      rawLength: RAW_KEYS.length,
       model: MODEL,
       baseUrl: BASE_URL,
     });

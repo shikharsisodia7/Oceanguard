@@ -95,7 +95,7 @@ export default function Landing() {
             className="max-w-3xl"
           >
             <Badge variant="outline" className="mb-6 border-white/30 text-white/90 bg-white/10 backdrop-blur-sm no-default-hover-elevate no-default-active-elevate">
-              AI for Social Good
+              Real-Time Ocean Intelligence
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
               Protect Marine{" "}
@@ -290,9 +290,9 @@ export default function Landing() {
                 municipalities, and environmental agencies protecting marine ecosystems worldwide.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Badge>Social Good</Badge>
+                <Badge>Marine AI</Badge>
                 <Badge variant="secondary">Responsible AI</Badge>
-                <Badge variant="secondary">Community Impact</Badge>
+                <Badge variant="secondary">Autonomous Drones</Badge>
                 <Badge variant="secondary">Climate Action</Badge>
                 <Badge variant="secondary">Open Platform</Badge>
               </div>
@@ -365,11 +365,11 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <Badge className="mb-3">Startup Vision</Badge>
-            <h2 className="text-3xl font-bold text-foreground mb-3">The Future Unicorn for Ocean Health</h2>
+            <Badge className="mb-3">Company Vision</Badge>
+            <h2 className="text-3xl font-bold text-foreground mb-3">The Operating System for Ocean Health</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              OceanGuard is more than a hackathon project. It is a scalable platform designed to become the
-              global standard for AI-driven ocean conservation and community mobilization.
+              OceanGuard is a scalable platform built to become the global standard for AI-driven ocean
+              conservation, autonomous monitoring, and community mobilization.
             </p>
           </motion.div>
 
@@ -414,7 +414,7 @@ export default function Landing() {
       <section className="py-16 border-t border-border">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <p className="text-sm text-muted-foreground">
-            OceanGuard &mdash; AI for Social Good &middot; Hack for Humanity 2026
+            OceanGuard &copy; {new Date().getFullYear()} &middot; Real-Time Ocean Intelligence
           </p>
         </div>
       </section>

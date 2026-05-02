@@ -97,7 +97,7 @@ export default function ResponsibleAI() {
           <h1 className="text-2xl font-bold text-foreground" data-testid="text-responsible-ai-title">Responsible AI</h1>
         </div>
         <p className="text-sm text-muted-foreground max-w-2xl">
-          OceanGuard is built on the principle that AI for social good must be transparent, fair, and accountable.
+          OceanGuard is built on the principle that environmental AI must be transparent, fair, and accountable.
           Every AI system in our platform follows strict ethical guidelines to ensure environmental decisions
           serve communities equitably.
         </p>

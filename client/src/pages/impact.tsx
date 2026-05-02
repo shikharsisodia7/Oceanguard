@@ -126,7 +126,7 @@ p{font-size:13px;color:#334155;margin-bottom:10px}
 <p>3. Launch the OceanGuard mobile app for citizen scientists to submit geo-tagged pollution reports.</p>
 <p>4. Pursue carbon-credit certification for verified cleanup operations to create sustainable funding.</p>
 
-<div class="footer">OceanGuard &middot; AI for Social Good &middot; ${new Date().getFullYear()}</div>
+<div class="footer">OceanGuard &middot; Real-Time Ocean Intelligence &middot; ${new Date().getFullYear()}</div>
 </body></html>`);
     printWindow.document.close();
     printWindow.print();

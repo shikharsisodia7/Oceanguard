@@ -91,7 +91,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="p-4">
-        <p className="text-xs text-muted-foreground">v1.0 &middot; AI for Social Good</p>
+        <p className="text-xs text-muted-foreground">v1.0 &middot; Ocean Intelligence Platform</p>
       </SidebarFooter>
     </Sidebar>
   );

@@ -23,12 +23,12 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  getScans(): Promise<DroneScan[]>;
+  getScans(limit?: number): Promise<DroneScan[]>;
   getScansSince(since: Date): Promise<DroneScan[]>;
   getScansCount(): Promise<number>;
   getScan(id: string): Promise<DroneScan | undefined>;
   createScan(scan: InsertDroneScan): Promise<DroneScan>;
-  getAlerts(): Promise<Alert[]>;
+  getAlerts(limit?: number): Promise<Alert[]>;
   getAlertsCount(): Promise<number>;
   getAlertsByScan(scanId: string): Promise<Alert[]>;
   createAlert(alert: InsertAlert): Promise<Alert>;
@@ -85,8 +85,9 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async getScans(): Promise<DroneScan[]> {
-    return db.select().from(droneScans).orderBy(desc(droneScans.scanDate));
+  async getScans(limit?: number): Promise<DroneScan[]> {
+    const q = db.select().from(droneScans).orderBy(desc(droneScans.scanDate));
+    return limit && limit > 0 ? q.limit(limit) : q;
   }
 
   async getScansSince(since: Date): Promise<DroneScan[]> {
@@ -114,8 +115,9 @@ export class DatabaseStorage implements IStorage {
     return newScan;
   }
 
-  async getAlerts(): Promise<Alert[]> {
-    return db.select().from(alerts).orderBy(desc(alerts.createdAt));
+  async getAlerts(limit?: number): Promise<Alert[]> {
+    const q = db.select().from(alerts).orderBy(desc(alerts.createdAt));
+    return limit && limit > 0 ? q.limit(limit) : q;
   }
 
   async getAlertsByScan(scanId: string): Promise<Alert[]> {

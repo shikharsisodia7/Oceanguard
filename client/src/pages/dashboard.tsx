@@ -258,19 +258,25 @@ export default function Dashboard() {
   const [lastUpdate, setLastUpdate] = useState(new Date());
   const { speak, stop, isSpeaking, isLoading: ttsLoading } = useVoiceNarration();
 
-  const { data: scans, isLoading: scansLoading } = useQuery<DroneScan[]>({
-    queryKey: ["/api/scans"],
-    refetchInterval: 5000,
+  const TEN_MINUTES = 10 * 60 * 1000;
+
+  const { data: scans, isLoading: scansLoading, dataUpdatedAt: scansUpdatedAt } = useQuery<DroneScan[]>({
+    queryKey: ["/api/scans?limit=50"],
+    refetchInterval: TEN_MINUTES,
+    refetchIntervalInBackground: false,
+    staleTime: TEN_MINUTES,
   });
 
   const { data: alerts, isLoading: alertsLoading } = useQuery<Alert[]>({
-    queryKey: ["/api/alerts"],
-    refetchInterval: 5000,
+    queryKey: ["/api/alerts?limit=50"],
+    refetchInterval: TEN_MINUTES,
+    refetchIntervalInBackground: false,
+    staleTime: TEN_MINUTES,
   });
 
   useEffect(() => {
-    if (scans) setLastUpdate(new Date());
-  }, [scans]);
+    if (scansUpdatedAt) setLastUpdate(new Date(scansUpdatedAt));
+  }, [scansUpdatedAt]);
 
   if (scansLoading || alertsLoading) return <LoadingSkeleton />;
 
@@ -356,7 +362,7 @@ export default function Dashboard() {
           </Badge>
           <Badge variant="outline" className="gap-1" data-testid="status-auto-refresh">
             <Radio className="h-3 w-3" />
-            Auto-refresh 5s
+            Auto-refresh 10m
           </Badge>
         </div>
       </div>

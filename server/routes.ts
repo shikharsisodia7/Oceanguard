@@ -32,11 +32,12 @@ export async function registerRoutes(
   registerDroneRoutes(app);
   app.get("/api/scans", async (req, res) => {
     const since = req.query.since ? new Date(req.query.since as string) : undefined;
+    const limit = req.query.limit ? Math.min(parseInt(req.query.limit as string, 10) || 0, 500) : undefined;
     if (since) {
       const scans = await storage.getScansSince(since);
       return res.json(scans);
     }
-    const scans = await storage.getScans();
+    const scans = await storage.getScans(limit);
     res.json(scans);
   });
 
@@ -66,8 +67,9 @@ export async function registerRoutes(
     res.status(201).json(scan);
   });
 
-  app.get("/api/alerts", async (_req, res) => {
-    const allAlerts = await storage.getAlerts();
+  app.get("/api/alerts", async (req, res) => {
+    const limit = req.query.limit ? Math.min(parseInt(req.query.limit as string, 10) || 0, 500) : undefined;
+    const allAlerts = await storage.getAlerts(limit);
     res.json(allAlerts);
   });
 

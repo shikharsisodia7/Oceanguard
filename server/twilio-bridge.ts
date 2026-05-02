@@ -213,7 +213,7 @@ CONTEXT:
 - Proposed Operation: "${operationName}"
 - Location: ${cityName || "a monitored coastal area"}
 - Priority Level: ${priority}
-- Target Date: ${startDate}
+- Proposed Timing: ${startDate} (always refer to this in conversational terms like "next week" or "in the coming days" — never use a specific calendar date)
 - Details: ${notes || "Marine debris cleanup using drone-guided teams"}
 
 YOUR GOAL:
@@ -375,12 +375,10 @@ export async function initConversation(params: {
   phoneNumber?: string;
   transferDepth?: number;
 }): Promise<string> {
-  const formattedDate = params.startDate
-    ? new Date(params.startDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
-    : "the coming weeks";
+  const cleanupTiming = "next week";
 
   const locationPhrase = params.cityName ? ` near ${params.cityName}` : "";
-  const greeting = `Hi, this is Alex from OceanGuard. Our drones spotted marine debris${locationPhrase}, and we're planning a cleanup called ${params.operationName} around ${formattedDate}. Do you have a minute for a few quick questions?`;
+  const greeting = `Hi, this is Alex from OceanGuard. Our drones spotted marine debris${locationPhrase}, and we're planning a cleanup called ${params.operationName} ${cleanupTiming}. Do you have a minute for a few quick questions?`;
 
   const state: ConversationState = {
     callLogId: params.callLogId,
@@ -389,7 +387,7 @@ export async function initConversation(params: {
     cityName: params.cityName,
     priority: params.priority || "medium",
     notes: params.notes || "",
-    startDate: params.startDate || formattedDate,
+    startDate: cleanupTiming,
     phoneNumber: params.phoneNumber || "",
     transferDepth: params.transferDepth || 0,
     callSid: params.callSid,

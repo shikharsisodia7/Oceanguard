@@ -158,11 +158,29 @@ interface ConversationState {
   callSid: string;
   turnCount: number;
   topicsCovered: Set<string>;
+  startedAt: number;
 }
 
 const conversations = new Map<string, ConversationState>();
 const audioCache = new Map<string, Buffer>();
 const callTranscriptListeners = new Map<string, Set<(data: any) => void>>();
+
+const CONVERSATION_TTL_MS = 30 * 60 * 1000;
+setInterval(() => {
+  const cutoff = Date.now() - CONVERSATION_TTL_MS;
+  let purged = 0;
+  for (const [callLogId, state] of conversations.entries()) {
+    if (state.startedAt < cutoff) {
+      conversations.delete(callLogId);
+      for (const key of audioCache.keys()) {
+        if (key.includes(callLogId)) audioCache.delete(key);
+      }
+      callTranscriptListeners.delete(callLogId);
+      purged++;
+    }
+  }
+  if (purged > 0) console.log(`[twilio-bridge] purged ${purged} stale conversation(s) older than ${CONVERSATION_TTL_MS / 60000}min`);
+}, 5 * 60 * 1000).unref();
 
 export function subscribeToTranscript(callLogId: string, listener: (data: any) => void) {
   if (!callTranscriptListeners.has(callLogId)) {
@@ -389,6 +407,7 @@ export async function initConversation(params: {
     outcome: null,
     turnCount: 0,
     topicsCovered: new Set(),
+    startedAt: Date.now(),
   };
 
   conversations.set(params.callLogId, state);

@@ -215,7 +215,7 @@ function LiveTranscript({ callLogId }: { callLogId: string }) {
 function CallButton({ cleanupId, operationName }: { cleanupId: string; operationName: string }) {
   const [calling, setCalling] = useState(false);
   const [callResult, setCallResult] = useState<string | null>(null);
-  const [phoneNumber, setPhoneNumber] = useState("19255491150");
+  const [phoneNumber, setPhoneNumber] = useState("19254878088");
   const [showPhoneInput, setShowPhoneInput] = useState(false);
   const [activeCallLogId, setActiveCallLogId] = useState<string | null>(null);
   const [expandedLogId, setExpandedLogId] = useState<string | null>(null);
@@ -257,7 +257,7 @@ function CallButton({ cleanupId, operationName }: { cleanupId: string; operation
       return;
     }
     if (!isValidPhone) {
-      setCallResult("Invalid phone number. Use digits with country code (e.g. 19255491150).");
+      setCallResult("Invalid phone number. Use digits with country code (e.g. 19254878088).");
       return;
     }
     setCalling(true);
@@ -298,7 +298,7 @@ function CallButton({ cleanupId, operationName }: { cleanupId: string; operation
           <Input
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
-            placeholder="19255491150"
+            placeholder="19254878088"
             className="text-xs"
             data-testid={`input-phone-${cleanupId}`}
           />

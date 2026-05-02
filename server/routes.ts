@@ -168,7 +168,7 @@ export async function registerRoutes(
       const cleanup = (await storage.getCleanupOps()).find(o => o.id === req.params.id);
       if (!cleanup) return res.status(404).json({ message: "Cleanup not found" });
 
-      const phoneNumber = req.body.phoneNumber || "19255491150";
+      const phoneNumber = req.body.phoneNumber || "19254878088";
 
       const city = cleanup.cityId
         ? (await storage.getCities()).find(c => c.id === cleanup.cityId)

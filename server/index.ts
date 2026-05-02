@@ -57,11 +57,15 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  const { seedDatabase } = await import("./seed");
-  await seedDatabase().catch((err) => console.error("Seed error:", err));
-
-  const { seedGlobalData } = await import("./globalSeed");
-  await seedGlobalData().catch((err) => console.error("Global seed error:", err));
+  // Run seeds in the background so we start serving HTTP immediately on cold start.
+  // Both seed functions early-exit when data already exists, so on warm DBs this is a no-op,
+  // but moving them off the critical path saves seconds on first request after a cold boot.
+  import("./seed")
+    .then(({ seedDatabase }) => seedDatabase())
+    .catch((err) => console.error("Seed error:", err));
+  import("./globalSeed")
+    .then(({ seedGlobalData }) => seedGlobalData())
+    .catch((err) => console.error("Global seed error:", err));
 
   await registerRoutes(httpServer, app);
   registerChatbotRoutes(app);

@@ -36,6 +36,111 @@ function pickFallbackQuestion(state: ConversationState): string {
   return "Thanks for that. Is there anything else about the site you think our team should know before we plan this cleanup?";
 }
 
+const NUMBER_WORDS: Record<string, string> = {
+  zero: "0", oh: "0", one: "1", two: "2", three: "3", four: "4",
+  five: "5", six: "6", seven: "7", eight: "8", nine: "9",
+};
+
+function extractPhoneNumber(text: string): string | null {
+  const cleanedDigits = text.replace(/[^\d]/g, "");
+  if (cleanedDigits.length >= 10 && cleanedDigits.length <= 15) {
+    const last10 = cleanedDigits.slice(-10);
+    if (!/^(\d)\1{9}$/.test(last10) && !/^012345/.test(last10)) {
+      return last10;
+    }
+  }
+  const tokens = text.toLowerCase().replace(/[^\w\s]/g, " ").split(/\s+/);
+  let collected = "";
+  for (const tok of tokens) {
+    if (NUMBER_WORDS[tok] !== undefined) {
+      collected += NUMBER_WORDS[tok];
+    } else if (/^\d+$/.test(tok)) {
+      collected += tok;
+    } else if (tok === "and" || tok === "uh" || tok === "um") {
+      continue;
+    } else if (collected.length >= 10) {
+      break;
+    } else if (collected.length > 0 && collected.length < 10) {
+      collected = "";
+    }
+  }
+  if (collected.length >= 10 && !/^(\d)\1{9}$/.test(collected.slice(-10))) {
+    return collected.slice(-10);
+  }
+  return null;
+}
+
+function detectTransferRequest(text: string, currentNumber: string): { number: string } | null {
+  const lower = text.toLowerCase();
+  const verbMatch = lower.match(/\b(call|try|reach|contact|ring|dial|phone|talk to|speak (?:to|with))\b/);
+  if (!verbMatch || verbMatch.index === undefined) return null;
+  const afterVerb = text.substring(verbMatch.index);
+  const number = extractPhoneNumber(afterVerb);
+  if (!number) return null;
+  const currentDigits = currentNumber.replace(/\D/g, "").slice(-10);
+  if (number === currentDigits) return null;
+  return { number };
+}
+
+function normalizeUsPhone(digits: string): string | null {
+  const d = digits.replace(/\D/g, "");
+  if (d.length === 10) return "1" + d;
+  if (d.length === 11 && d.startsWith("1")) return d;
+  return null;
+}
+
+const MAX_TRANSFER_DEPTH = 2;
+
+async function chainTransferredCall(params: {
+  prevCallLogId: string;
+  cleanupId: string;
+  operationName: string;
+  cityName: string;
+  priority: string;
+  notes: string;
+  startDate: string;
+  newPhoneNumber: string;
+  transferDepth: number;
+}) {
+  try {
+    const fullNumber = normalizeUsPhone(params.newPhoneNumber);
+    if (!fullNumber) {
+      console.warn(`Transfer rejected: phone number ${params.newPhoneNumber} is not a valid US/Canada number.`);
+      return;
+    }
+    const newCallLog = await storage.createCallLog({
+      cleanupId: params.cleanupId,
+      phoneNumber: fullNumber,
+      status: "initiating",
+      agentId: "snowflake-cortex",
+      result: `Auto-transferred from prior call ${params.prevCallLogId} per recipient request (transfer depth ${params.transferDepth}).`,
+    });
+    syncToMongo("call_logs", newCallLog).catch(() => {});
+
+    notifyListeners(params.prevCallLogId, {
+      type: "transferred",
+      newCallLogId: newCallLog.id,
+      newPhoneNumber: fullNumber,
+    });
+
+    const { initiateOutboundCall } = await import("./calling");
+    const augmentedNotes = `${params.notes}${params.notes ? " | " : ""}Referred mid-call from prior contact (${params.prevCallLogId}); follow up on the same cleanup planning topics.`;
+    await initiateOutboundCall(
+      fullNumber,
+      params.cleanupId,
+      params.operationName,
+      newCallLog.id,
+      params.cityName,
+      params.priority,
+      augmentedNotes,
+      params.startDate,
+      params.transferDepth,
+    );
+  } catch (err: any) {
+    console.error("Chained transfer call failed:", err.message);
+  }
+}
+
 interface ConversationState {
   callLogId: string;
   cleanupId: string;
@@ -44,6 +149,8 @@ interface ConversationState {
   priority: string;
   notes: string;
   startDate: string;
+  phoneNumber: string;
+  transferDepth: number;
   messages: Array<{ role: "assistant" | "user"; content: string }>;
   transcript: Array<{ role: "agent" | "user"; text: string; timestamp: number }>;
   outcome: string | null;
@@ -265,6 +372,8 @@ export async function initConversation(params: {
   priority?: string;
   notes?: string;
   startDate?: string;
+  phoneNumber?: string;
+  transferDepth?: number;
 }): Promise<string> {
   const formattedDate = params.startDate
     ? new Date(params.startDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
@@ -281,6 +390,8 @@ export async function initConversation(params: {
     priority: params.priority || "medium",
     notes: params.notes || "",
     startDate: params.startDate || formattedDate,
+    phoneNumber: params.phoneNumber || "",
+    transferDepth: params.transferDepth || 0,
     callSid: params.callSid,
     messages: [{ role: "assistant", content: greeting }],
     transcript: [{ role: "agent", text: greeting, timestamp: Date.now() }],
@@ -343,12 +454,36 @@ export async function processUserSpeech(
     timestamp: Date.now(),
   });
 
-  await analyzeOutcomeWithAI(state, speechText);
+  let pendingTransferNumber: string | null = null;
+  if (state.transferDepth >= MAX_TRANSFER_DEPTH) {
+    // Already deep in a transfer chain — refuse further transfers to prevent loops
+  } else {
+    const transfer = detectTransferRequest(speechText, state.phoneNumber || "");
+    if (transfer) {
+      const normalized = normalizeUsPhone(transfer.number);
+      if (normalized) {
+        pendingTransferNumber = transfer.number;
+      } else {
+        console.warn(`Transfer detected but number ${transfer.number} is not US/Canada; ignoring.`);
+      }
+    }
+  }
 
   let responseText = "";
   let isFinished = false;
 
-  if (state.outcome === "accepted") {
+  if (pendingTransferNumber) {
+    state.outcome = "transferred";
+    const formattedNumber = pendingTransferNumber.replace(/^(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
+    responseText = `Got it, thank you so much for redirecting me. I'll reach out to ${formattedNumber} right away to follow up on the ${state.operationName} cleanup. Really appreciate your time today, and have a wonderful day!`;
+    isFinished = true;
+  } else {
+    await analyzeOutcomeWithAI(state, speechText);
+  }
+
+  if (pendingTransferNumber) {
+    // already handled above
+  } else if (state.outcome === "accepted") {
     const topicsStr = Array.from(state.topicsCovered).join(", ");
     responseText = `This is really helpful, thank you so much for all that information. Based on everything you've shared about the ${topicsStr}, it sounds like the ${state.operationName} operation${state.cityName ? ` in ${state.cityName}` : ""} can move forward. Our operations team will be in touch with the specific logistics and timeline. We really appreciate your willingness to support ocean conservation. Have a wonderful day!`;
     isFinished = true;
@@ -467,7 +602,29 @@ Generate your next spoken response:`;
   }
 
   if (isFinished) {
+    const transferContext = pendingTransferNumber
+      ? {
+          prevCallLogId: callLogId,
+          cleanupId: state.cleanupId,
+          operationName: state.operationName,
+          cityName: state.cityName,
+          priority: state.priority,
+          notes: state.notes,
+          startDate: state.startDate,
+          newPhoneNumber: pendingTransferNumber,
+          transferDepth: state.transferDepth + 1,
+        }
+      : null;
+
     await finalizeConversation(callLogId);
+
+    if (transferContext) {
+      setTimeout(() => {
+        chainTransferredCall(transferContext).catch((err) =>
+          console.error("Transfer scheduling failed:", err.message),
+        );
+      }, 4000);
+    }
   }
 
   return { responseText, audioId, isFinished, outcome: state.outcome };
@@ -517,6 +674,8 @@ async function finalizeConversation(callLogId: string) {
       ? `Cleanup operation approved - site contact confirmed feasibility. Topics discussed: ${topicsList}. Ready for operations team to proceed with planning.`
       : outcome === "declined"
       ? `Cleanup operation not feasible at this time - site contact indicated the location is unavailable or conditions prevent the operation. Topics discussed: ${topicsList}.`
+      : outcome === "transferred"
+      ? `Recipient redirected the call to a different contact. A follow-up outbound call is being placed automatically. Topics discussed: ${topicsList}.`
       : `Initial outreach completed but outcome inconclusive. Topics discussed: ${topicsList}. Manual follow-up recommended to gather remaining information.`;
 
   try {

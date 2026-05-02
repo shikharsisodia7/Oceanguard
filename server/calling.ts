@@ -17,7 +17,8 @@ export async function initiateOutboundCall(
   cityName: string = "",
   priority: string = "medium",
   notes: string = "",
-  startDate: string = ""
+  startDate: string = "",
+  transferDepth: number = 0
 ): Promise<{ conversationId: string; status: string }> {
   const twilioSid = process.env.TWILIO_ACCOUNT_SID;
   const twilioToken = process.env.TWILIO_AUTH_TOKEN;
@@ -34,6 +35,8 @@ export async function initiateOutboundCall(
       priority,
       notes,
       startDate,
+      phoneNumber,
+      transferDepth,
     });
     return {
       conversationId: `demo_${Date.now()}`,
@@ -54,6 +57,8 @@ export async function initiateOutboundCall(
     priority,
     notes,
     startDate,
+    phoneNumber: formattedTo,
+    transferDepth,
   });
 
   try {

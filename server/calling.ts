@@ -1,13 +1,6 @@
 import twilio from "twilio";
 import { initConversation, updateCallSid } from "./twilio-bridge";
-
-function getServerDomain(): string {
-  if (process.env.REPLIT_DEV_DOMAIN) return process.env.REPLIT_DEV_DOMAIN;
-  if (process.env.REPL_SLUG && process.env.REPL_OWNER) {
-    return `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
-  }
-  return "localhost:5000";
-}
+import { getPublicServerDomain as getServerDomain } from "./serverDomain";
 
 export async function initiateOutboundCall(
   phoneNumber: string,

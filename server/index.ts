@@ -7,6 +7,7 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 import { connectMongo, runInitialSync } from "./mongodb";
 import { authRouter } from "./auth";
+import { getPublicServerDomain, isPublicDomainConfigured } from "./serverDomain";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -111,6 +112,15 @@ app.use((req, res, next) => {
     },
     () => {
       log(`serving on port ${port}`);
+      if (!isPublicDomainConfigured()) {
+        console.error(
+          "[twilio] WARNING: No public domain detected (REPLIT_DOMAINS / REPLIT_DEV_DOMAIN). " +
+          "Twilio webhooks will fall back to localhost and outbound calls will play " +
+          "an 'application error' message to recipients. Configure your deployment URL.",
+        );
+      } else {
+        log(`public domain: ${getPublicServerDomain()}`, "twilio");
+      }
     },
   );
 })();

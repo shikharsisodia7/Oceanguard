@@ -17,6 +17,7 @@ import { registerTrustRoutes } from "./trust";
 import { registerForecastRoutes } from "./forecast";
 import { registerDroneRoutes } from "./drone";
 import { registerSeedanceRoutes } from "./seedance";
+import { getPublicServerDomain, isPublicDomainConfigured } from "./serverDomain";
 import OpenAI from "openai";
 import { aiRateLimit, voiceRateLimit, requireApiKey } from "./rateLimiter";
 
@@ -251,13 +252,7 @@ export async function registerRoutes(
     }
   });
 
-  function getTwilioServerDomain(): string {
-    if (process.env.REPLIT_DEV_DOMAIN) return process.env.REPLIT_DEV_DOMAIN;
-    if (process.env.REPL_SLUG && process.env.REPL_OWNER) {
-      return `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
-    }
-    return "localhost:5000";
-  }
+  const getTwilioServerDomain = getPublicServerDomain;
 
   function escapeXml(str: string): string {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");

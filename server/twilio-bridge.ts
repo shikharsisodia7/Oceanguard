@@ -3,6 +3,7 @@ import { textToSpeechBuffer } from "./elevenlabs";
 import { snowflakeCortexComplete } from "./snowflake";
 import { storage } from "./storage";
 import { syncToMongo } from "./mongodb";
+import { getPublicServerDomain as getServerDomain } from "./serverDomain";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
@@ -183,14 +184,6 @@ function notifyListeners(callLogId: string, data: any) {
       listener(data);
     }
   }
-}
-
-function getServerDomain(): string {
-  if (process.env.REPLIT_DEV_DOMAIN) return process.env.REPLIT_DEV_DOMAIN;
-  if (process.env.REPL_SLUG && process.env.REPL_OWNER) {
-    return `${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
-  }
-  return "localhost:5000";
 }
 
 export function cleanupConversation(callLogId: string) {
